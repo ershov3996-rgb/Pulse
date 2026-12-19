@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <title>WORKOUT</title>
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="WORKOUT">
-<link id="appleIcon" rel="apple-touch-icon">
+<link rel="manifest" href="./manifest.json">
+<link id="appleIcon" rel="apple-touch-icon" href="./icon-192.png">
 <style>
 :root{
   --bg:#000;
@@ -49,8 +49,8 @@ header{position:relative;z-index:5;height:calc(var(--top) + env(safe-area-inset-
 .hbtn:active{transform:scale(0.9);background:var(--surface-3)}
 #storageWarn{display:none;position:relative;z-index:4;background:var(--accent);color:#000;font-size:11px;font-weight:800;letter-spacing:0.05em;padding:10px 20px;text-transform:uppercase}
 #storageWarn button{background:#000;color:#fff;padding:4px 10px;border-radius:20px;font-size:10px;margin-left:10px;font-weight:800}
-#view{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 0 24px;position:relative}
-nav{flex-shrink:0;display:flex;background:rgba(10,10,10,0.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+#view{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 0 calc(80px + env(safe-area-inset-bottom));position:relative}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;background:rgba(10,10,10,0.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
 nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--txt-3);font-size:9px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;transition:.2s}
 nav button .ic{font-size:20px;filter:grayscale(1) brightness(0.7);transition:.2s}
 nav button.on{color:var(--accent)}
@@ -67,16 +67,13 @@ h2.section{font-size:22px;font-weight:900;letter-spacing:-0.02em;margin:24px 20p
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,0.8) 100%)}
 .hero>*{position:relative;z-index:1}
 .hero .tag{display:inline-block;background:var(--accent);color:#000;font-size:10px;font-weight:900;letter-spacing:0.15em;padding:6px 12px;border-radius:20px;margin-bottom:12px;text-transform:uppercase;width:fit-content}
-.hero .t{font-size:32px;font-weight:900;letter-spacing:-0.02em;line-height:1;text-transform:uppercase;margin-bottom:8px}
+.hero .t{font-size:26px;font-weight:900;letter-spacing:-0.02em;line-height:1.05;text-transform:uppercase;margin-bottom:8px;word-break:break-word;overflow-wrap:break-word}
+.hero-large .t{font-size:32px}
 .hero .s{font-size:13px;color:var(--txt-2);line-height:1.4;font-weight:500}
 .hero .stats{display:flex;gap:20px;margin-top:20px}
 .hero .stat{display:flex;flex-direction:column}
 .hero .stat .v{font-size:20px;font-weight:900;color:var(--accent)}
 .hero .stat .l{font-size:9px;color:var(--txt-2);letter-spacing:0.1em;text-transform:uppercase;margin-top:2px}
-
-.hero-large{min-height:320px;background:linear-gradient(135deg,#2a1810 0%,#000 100%)}
-.hero-large::before{background:radial-gradient(circle at 30% 30%,var(--accent),transparent 70%)}
-.hero-large .t{font-size:42px}
 
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border-radius:999px;padding:16px;font-size:14px;font-weight:800;letter-spacing:0.05em;text-transform:uppercase;transition:.15s;border:none}
 .btn:active{transform:scale(0.97)}
@@ -93,7 +90,7 @@ h2.section{font-size:22px;font-weight:900;letter-spacing:-0.02em;margin:24px 20p
 .wcard-body{flex:1;min-width:0;position:relative;z-index:1}
 .wcard-side{flex-shrink:0;position:relative;z-index:1;display:grid;place-items:center}
 .wcard .day{font-size:10px;font-weight:800;letter-spacing:0.15em;color:var(--txt-2);text-transform:uppercase;margin-bottom:6px}
-.wcard .ring-mini{width:44px;height:44px;position:relative}
+.wcard .ring-mini{width:48px;height:48px;position:relative}
 .wcard .ring-mini svg{transform:rotate(-90deg)}
 .wcard .ring-mini .pct{position:absolute;inset:0;display:grid;place-items:center;font-size:10px;font-weight:900}
 .wcard .t{font-size:18px;font-weight:900;letter-spacing:-0.01em;text-transform:uppercase;line-height:1.15;margin-bottom:4px}
@@ -125,7 +122,7 @@ h2.section{font-size:22px;font-weight:900;letter-spacing:-0.02em;margin:24px 20p
 .empty .t{color:var(--txt);font-size:18px;font-weight:900;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px}
 .empty .s{font-size:13px;line-height:1.5}
 
-.fab{position:fixed;right:max(20px,calc(50vw - 260px));bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 20px);z-index:6;width:56px;height:56px;border-radius:50%;font-size:28px;font-weight:300;color:#000;display:grid;place-items:center;background:var(--accent);box-shadow:0 8px 32px rgba(244,132,95,0.3);transition:.2s}
+.fab{position:fixed;right:max(20px,calc(50vw - 260px));bottom:calc(80px + env(safe-area-inset-bottom));z-index:6;width:56px;height:56px;border-radius:50%;font-size:28px;font-weight:300;color:#000;display:grid;place-items:center;background:var(--accent);box-shadow:0 8px 32px rgba(244,132,95,0.3);transition:.2s}
 .fab:active{transform:scale(0.9) rotate(90deg)}
 
 .sesshead{padding:24px 20px;text-align:center}
@@ -228,7 +225,7 @@ textarea{min-height:140px;resize:vertical;line-height:1.5;font-family:inherit}
 #rest .sub{color:var(--txt-2);font-size:13px;margin-bottom:30px;font-weight:600}
 #rest .btns{display:flex;gap:12px;justify-content:center}
 
-#toasts{position:fixed;left:20px;right:20px;bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 20px);z-index:50;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;max-width:520px;margin:0 auto}
+#toasts{position:fixed;left:20px;right:20px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:50;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;max-width:520px;margin:0 auto}
 .toast{pointer-events:auto;display:flex;align-items:center;gap:12px;background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:14px 18px;font-size:13px;font-weight:700;box-shadow:0 10px 40px rgba(0,0,0,0.6);animation:up .3s both;max-width:100%}
 .toast button{color:var(--accent);font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:0.05em}
 .toast.err{border-color:var(--bad)}
@@ -308,7 +305,7 @@ textarea{min-height:140px;resize:vertical;line-height:1.5;font-family:inherit}
 <div id="sheetWrap"><div id="scrim" onclick="closeSheet()"></div><div id="sheet"></div></div>
 <div id="rest"><div class="box">
   <div class="lbl">Отдых</div>
-  <div class="ring-lg" id="restRing" style="width:140px;height:140px;margin:0 auto 20px;position:relative"></div>
+  <div id="restRing" style="width:140px;height:140px;margin:0 auto 20px;position:relative"></div>
   <div class="num" id="restNum">60</div>
   <div class="sub">Следующий подход</div>
   <div class="btns"><button class="btn ghost sm" onclick="addRest(15)">+15 с</button><button class="btn ac sm" onclick="stopRest()">Пропустить</button></div>
@@ -423,17 +420,6 @@ function filtered(){
   return a;
 }
 
-
-
-function selectAllWorkouts(){
-  const a=filtered();
-  if(view.sel.size===a.length){
-    view.sel.clear();
-  } else {
-    a.forEach(w=>view.sel.add(w.id));
-  }
-  render();
-}
 function List(){
   const today=db.find(w=>w.date===dISO(0));
   const st=streak();
@@ -443,7 +429,7 @@ function List(){
   const rows=a.map((w,i)=>{
     const p=prog(w),done=isDone(w),future=w.date>dISO(0);
     const tag=done?`<span class="tag done">Готово</span>`:future?`<span class="tag plan">План</span>`:`<span class="tag live">Сегодня</span>`;
-    const side=view.bulk?`<div class="check-box" style="width:28px;height:28px;border-radius:10px;border:2px solid ${view.sel.has(w.id)?'var(--accent)':'var(--line)'};display:grid;place-items:center;font-size:14px;color:#000;font-weight:900;background:${view.sel.has(w.id)?'var(--accent)':'transparent'}">${view.sel.has(w.id)?'✓':''}</div>`:ring(p,48,5);
+    const side=view.bulk?`<div style="width:28px;height:28px;border-radius:10px;border:2px solid ${view.sel.has(w.id)?'var(--accent)':'var(--line)'};display:grid;place-items:center;font-size:14px;color:#000;font-weight:900;background:${view.sel.has(w.id)?'var(--accent)':'transparent'}">${view.sel.has(w.id)?'✓':''}</div>`:ring(p,48,5);
     const colors=[['#2a1810','#000'],['#1a1a2e','#000'],['#0a1a1a','#000'],['#1a0a1a','#000'],['#1a1a0a','#000']];
     const c=colors[i%colors.length];
     return `<div class="wcard rev" style="--i:${i};--g1:${c[0]};--g2:${c[1]}" onclick="${view.bulk?`toggleSel('${w.id}')`:`openSession('${w.id}')`}">
@@ -477,6 +463,14 @@ function List(){
   <div class="toolbar rev" style="--i:4"><select onchange="setSort(this.value)"><option value="date-asc" ${view.sort==="date-asc"?"selected":""}>Сначала ближайшие</option><option value="date-desc" ${view.sort==="date-desc"?"selected":""}>Сначала дальние</option><option value="prog-desc" ${view.sort==="prog-desc"?"selected":""}>Прогресс ↓</option><option value="prog-asc" ${view.sort==="prog-asc"?"selected":""}>Прогресс ↑</option></select></div>
   ${a.length?rows:empty}`;
 }
+
+function selectAllWorkouts(){
+  const a=filtered();
+  if(view.sel.size===a.length){view.sel.clear();}
+  else{a.forEach(w=>view.sel.add(w.id));}
+  render();
+}
+
 function setFilter(f){view.filter=f;save();render();}
 function setSort(s){view.sort=s;save();render();}
 function setQ(q){view.q=q;save();const v=document.getElementById("view");const sc=v.scrollTop;v.innerHTML=List();v.scrollTop=sc;const inp=v.querySelector(".search input");inp.focus();inp.setSelectionRange(q.length,q.length);}
@@ -869,7 +863,7 @@ function Weight(){
     heroHtml=`<div class="weight-hero rev" style="background:linear-gradient(135deg,#2a1a0a 0%,#000 100%)"><div style="font-size:56px;margin-bottom:16px">⚖️</div><div class="cap" style="color:var(--accent);padding:0">Сегодня воскресенье</div><div class="t" style="font-size:28px;margin:8px 0">Время взвеситься!</div><div class="s" style="color:var(--txt-2);font-size:13px">Измерение веса помогает отслеживать прогресс</div><button class="btn ac lg" style="margin-top:20px" onclick="addWeight()">⚖️ Записать вес</button></div>`;
   } else if(current!==null){
     const diffHtml=weekDiff!==null?`<div class="diff ${weekDiff>0?'up':'down'}">${weekDiff>0?'▲ +':weekDiff<0?'▼ ':''}${Math.abs(weekDiff)} кг за неделю</div>`:'';
-    heroHtml=`<div class="weight-hero rev"><div class="ring-lg">${ring(0.75,100,8,"var(--ok)")}</div><div class="cap">Текущий вес</div><div class="t">${current.toFixed(1)} кг</div>${diffHtml}<button class="btn ac" style="margin-top:20px" onclick="addWeight()">⚖️ ${todayMeasured?'Обновить':'Записать'} вес</button></div>`;
+    heroHtml=`<div class="weight-hero rev"><div style="width:100px;height:100px;margin-bottom:16px">${ring(0.75,100,8,"var(--ok)")}</div><div class="cap">Текущий вес</div><div class="t">${current.toFixed(1)} кг</div>${diffHtml}<button class="btn ac" style="margin-top:20px" onclick="addWeight()">⚖️ ${todayMeasured?'Обновить':'Записать'} вес</button></div>`;
   } else {
     heroHtml=`<div class="weight-hero rev"><div style="font-size:56px;margin-bottom:16px">⚖️</div><div class="cap">Добро пожаловать</div><div class="t" style="font-size:28px;margin:8px 0">Начните отслеживать вес</div><div class="s" style="color:var(--txt-2);font-size:13px">Измеряйте вес каждое воскресенье</div><button class="btn ac lg" style="margin-top:20px" onclick="addWeight()">⚖️ Записать первый вес</button></div>`;
   }
