@@ -14,12 +14,8 @@
   --bg:#000;--surface:#0a0a0a;--surface-2:#141414;--surface-3:#1c1c1c;
   --line:#2a2a2a;--txt:#fff;--txt-2:#a0a0a0;--txt-3:#666;
   --accent:#7DD3C0;--accent-2:#A8E6D8;--lime:#D4FF3F;--ok:#00D26A;--bad:#FF6B6B;
-  --r:20px;
-  /* Фиксированные размеры под iPhone 11 */
-  --nav-height:72px;
-  --top-height:60px;
-  --safe-top:44px;
-  --safe-bottom:8px;
+  --r:20px;--nav:72px;--top:60px;
+  --home-indicator:4px;
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;width:100%;background:#000;color:var(--txt);overflow:hidden;
@@ -30,8 +26,8 @@ button{cursor:pointer}
 ::-webkit-scrollbar{width:0;height:0}
 .bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .bg::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 0%,rgba(125,211,192,0.15),transparent 50%),radial-gradient(circle at 80% 100%,rgba(212,255,63,0.06),transparent 50%)}
-#shell{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:414px;height:896px;background:#0a0a0a;z-index:2;display:flex;flex-direction:column}
-header{position:relative;z-index:5;height:calc(var(--top-height) + var(--safe-top));padding:var(--safe-top) 20px 0;display:flex;align-items:center;justify-content:space-between;background:rgba(10,10,10,0.9);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);flex-shrink:0}
+#shell{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:414px;height:100%;background:#0a0a0a;z-index:2;display:flex;flex-direction:column}
+header{position:relative;z-index:5;height:calc(var(--top) + 44px);padding:44px 20px 0;display:flex;align-items:center;justify-content:space-between;background:rgba(10,10,10,0.9);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);flex-shrink:0}
 .logo{display:flex;align-items:center;gap:12px}
 .logo-mark{width:44px;height:44px;border-radius:13px;background:#000;border:1px solid var(--line);display:grid;place-items:center;flex-shrink:0}
 .logo-text{font-weight:900;font-size:18px;letter-spacing:0.08em}
@@ -41,8 +37,8 @@ header{position:relative;z-index:5;height:calc(var(--top-height) + var(--safe-to
 .hbtn:active{transform:scale(0.9);background:var(--surface-3)}
 #storageWarn{display:none;position:relative;z-index:4;background:var(--accent);color:#000;font-size:11px;font-weight:800;padding:10px 20px;text-transform:uppercase}
 #storageWarn button{background:#000;color:#fff;padding:4px 10px;border-radius:20px;font-size:10px;margin-left:10px}
-#view{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:0 0 calc(var(--nav-height) + var(--safe-bottom) + 20px);position:relative;min-height:0;background:#0a0a0a}
-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:414px;height:calc(var(--nav-height) + var(--safe-bottom));z-index:5;display:flex;background:#0a0a0a;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--line);padding:8px 16px var(--safe-bottom)}
+#view{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:0 0 90px;position:relative;min-height:0;background:#0a0a0a}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:414px;z-index:5;display:flex;background:#0a0a0a;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--line);padding:6px 16px calc(6px + var(--home-indicator))}
 nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--txt-3);font-size:9px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase}
 nav button .ic{font-size:20px;filter:grayscale(1) brightness(0.7)}
 nav button.on{color:var(--accent)}
@@ -101,7 +97,7 @@ h2.section{font-size:22px;font-weight:900;margin:24px 20px 12px;text-transform:u
 .empty .ic{font-size:56px;margin-bottom:16px}
 .empty .t{color:var(--txt);font-size:18px;font-weight:900;text-transform:uppercase;margin-bottom:8px}
 .empty .s{font-size:13px;line-height:1.5}
-.fab{position:fixed;right:max(20px,calc(50vw - 207px));bottom:calc(var(--nav-height) + var(--safe-bottom) + 20px);z-index:6;width:56px;height:56px;border-radius:50%;font-size:28px;font-weight:300;color:#000;display:grid;place-items:center;background:var(--accent);box-shadow:0 8px 32px rgba(125,211,192,0.3)}
+.fab{position:fixed;right:max(20px,calc(50vw - 207px));bottom:calc(80px + var(--home-indicator));z-index:6;width:56px;height:56px;border-radius:50%;font-size:28px;font-weight:300;color:#000;display:grid;place-items:center;background:var(--accent);box-shadow:0 8px 32px rgba(125,211,192,0.3)}
 .fab:active{transform:scale(0.9) rotate(90deg)}
 .sesshead{padding:24px 20px;text-align:center}
 .sesshead .ring-lg{width:140px;height:140px;margin:0 auto 16px;position:relative}
@@ -180,7 +176,7 @@ textarea{min-height:140px;resize:vertical;line-height:1.5}
 #sheetWrap{position:fixed;inset:0;z-index:20;display:none}
 #sheetWrap.open{display:block}
 #scrim{position:absolute;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(4px)}
-#sheet{position:absolute;left:0;right:0;bottom:0;max-width:414px;margin:0 auto;max-height:calc(896px - var(--safe-bottom));overflow-y:auto;background:var(--surface);border-top:1px solid var(--line);border-radius:24px 24px 0 0;padding:10px 20px calc(var(--safe-bottom) + 20px)}
+#sheet{position:absolute;left:0;right:0;bottom:0;max-width:414px;margin:0 auto;max-height:calc(100% - var(--home-indicator));overflow-y:auto;background:var(--surface);border-top:1px solid var(--line);border-radius:24px 24px 0 0;padding:10px 20px calc(10px + var(--home-indicator))}
 #sheet .grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:4px auto 16px}
 #rest{position:fixed;inset:0;z-index:30;display:none;place-items:center;background:rgba(0,0,0,0.95);backdrop-filter:blur(10px)}
 #rest.open{display:grid}
@@ -189,7 +185,7 @@ textarea{min-height:140px;resize:vertical;line-height:1.5}
 #rest .num{font-size:80px;font-weight:900;margin:10px 0;letter-spacing:-0.03em}
 #rest .sub{color:var(--txt-2);font-size:13px;margin-bottom:30px;font-weight:600}
 #rest .btns{display:flex;gap:12px;justify-content:center}
-#toasts{position:fixed;left:20px;right:20px;bottom:calc(var(--nav-height) + var(--safe-bottom) + 20px);z-index:50;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;max-width:374px;margin:0 auto}
+#toasts{position:fixed;left:20px;right:20px;bottom:calc(90px + var(--home-indicator));z-index:50;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;max-width:374px;margin:0 auto}
 .toast{pointer-events:auto;display:flex;align-items:center;gap:12px;background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:14px 18px;font-size:13px;font-weight:700;box-shadow:0 10px 40px rgba(0,0,0,0.6);max-width:100%}
 .toast button{color:var(--accent);font-weight:900;font-size:12px;text-transform:uppercase}
 .toast.err{border-color:var(--bad)}
@@ -314,7 +310,7 @@ if(window.caches){
   caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)));
 }
 
-const KEY="workoutNTC_v35";
+const KEY="workoutNTC_v37";
 let storageOK=true;
 try{localStorage.setItem("__t","1");localStorage.removeItem("__t");}catch(e){storageOK=false;}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -794,6 +790,8 @@ function confirmWeight(){
 function deleteWeight(date){if(!confirm(`Удалить измерение за ${fmt(date)}?`))return;delete weightData[date];saveWeight();sfx.undo();buzz(20);toast("Измерение удалено");render();}
 function checkWeightReminder(){if(new Date().getDay()!==0)return;if(!db.length)return;if(weightData[todayISO()]!==undefined)return;setTimeout(()=>{toast("⚖️ Сегодня воскресенье — время взвеситься!",{label:"Записать",fn:()=>{setTab('weight');setTimeout(addWeight,300);}});},1500);}
 
+function renderWeightChart(entries){if(entries.length<2){return `<div class="chart rev" style="--i:2"><div class="ct">График веса</div><div class="cs">Нужно минимум 2 измерения</div><div style="text-align:center;padding:30px;color:var(--txt-3);font-size:40px">📈</div></div>`;}const last12=entries.slice(0,12).reverse();const values=last12.map(e=>parseFloat(e[1]));const minV=Math.min(...values)-1;const maxV=Math.max(...values)+1;const range=maxV-minV||1;const W=100,H=60,padX=8,padY=8;const chartW=W-2*padX;const chartH=H-2*padY;const points=last12.map((e,i)=>{const x=padX+(i/(last12.length-1))*chartW;const y=padY+chartH-(values[i]-minV)/range*chartH;return {x,y,date:e[0],val:values[i]};});const pathD=points.map((p,i)=>(i===0?'M':'L')+p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ');const areaD=pathD+` L${points[points.length-1].x.toFixed(1)},${(padY+chartH).toFixed(1)} L${points[0].x.toFixed(1)},${(padY+chartH).toFixed(1)} Z`;const labels=last12.map((e,i)=>{if(i%Math.max(1,Math.floor(last12.length/4))!==0 && i!==last12.length-1)return '';const d=new Date(e[0]+"T12:00:00");const x=padX+(i/(last12.length-1))*chartW;return `<text x="${x.toFixed(1)}" y="${(H-1).toFixed(1)}" text-anchor="middle" style="fill:var(--txt-3)" font-size="3.5" font-weight="800">${d.getDate()}.${String(d.getMonth()+1).padStart(2,'0')}</text>`;}).join('');const dots=points.map(p=>`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="1.5" style="fill:var(--ok);filter:drop-shadow(0 0 2px var(--ok))"/>`).join('');return `<div class="chart rev" style="--i:2"><div class="ct">Динамика за ${last12.length} измерений</div><div class="cs">мин: ${minV.toFixed(1)} кг · макс: ${maxV.toFixed(1)} кг</div><svg viewBox="0 0 ${W} ${H+5}" width="100%" style="display:block"><defs><linearGradient id="wg" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="var(--ok)" stop-opacity="0.3"/><stop offset="100%" stop-color="var(--ok)" stop-opacity="0"/></linearGradient></defs><path d="${areaD}" style="fill:url(#wg)"/><path d="${pathD}" style="fill:none;stroke:var(--ok);stroke-width:0.8;stroke-linecap:round;stroke-linejoin:round"/>${dots}${labels}</svg></div>`;}
+
 let progressData={selectedIds:[],weeks:4,rules:''};
 function Progress(){const selectedCount=progressData.selectedIds.length;const allSelected=selectedCount===db.length && db.length>0;const workoutChecks=db.length?db.map(w=>{const isSelected=progressData.selectedIds.includes(w.id);return `<div class="workout-check ${isSelected?'selected':''}" onclick="toggleProgressWorkout('${w.id}')"><div class="check-box">${isSelected?'✓':''}</div><div class="info"><div class="name">${esc(w.title)}</div><div class="meta">${fmt(w.date)} · ${w.exercises.length} упр.</div></div></div>`;}).join(''):`<div class="empty"><div class="ic">📋</div><div class="t">Нет тренировок</div><div class="s">Сначала создайте тренировки</div></div>`;return `<div class="cap">Планирование</div><h1 class="big">Прогрессия <em>нагрузок</em></h1><div class="hero rev"><div class="tag">Автоматизация</div><div class="t" style="font-size:24px">Расчет прогрессии</div><div class="s">Выберите тренировки, укажите количество недель и опишите правила.</div></div><h2 class="section">Тренировки для прогрессии</h2><div style="display:flex;gap:8px;padding:0 20px;margin-bottom:12px"><button class="btn ghost sm" onclick="selectAllProgress()" style="flex:1">${allSelected?'Снять все':'Выбрать все'}</button><span style="color:var(--txt-2);font-size:11px;font-weight:800;display:flex;align-items:center;text-transform:uppercase">${selectedCount} выбрано</span></div>${workoutChecks}<label class="lbl">Количество недель</label><input type="number" value="${progressData.weeks}" min="1" max="12" onchange="progressData.weeks=parseInt(this.value)||4"><label class="lbl">Правила прогрессии</label><textarea placeholder="Неделя 1 — база: 3 подхода по 10-15 повторений&#10;Неделя 2 — добавляем 1 подход&#10;Неделя 3 — +5-10% к весам&#10;Неделя 4 — дроп-сеты, суперсеты" oninput="progressData.rules=this.value">${esc(progressData.rules)}</textarea><div class="hint">Парсер: «добавляем N подходов», «+N повторений», «+N% к весам», «суперсеты», «дроп-сеты», «круговая».</div><button class="btn ghost" style="margin:20px 20px 0;width:calc(100% - 40px)" onclick="previewProgress()">👁️ Предпросмотр</button><div id="progressPreview"></div><button class="btn ac lg" style="margin:12px 20px 20px;width:calc(100% - 40px)" onclick="generateProgress()">📈 Сгенерировать план</button>`;}
 function toggleProgressWorkout(id){const idx=progressData.selectedIds.indexOf(id);if(idx>=0){progressData.selectedIds.splice(idx,1);}else{progressData.selectedIds.push(id);}render();}
@@ -877,7 +875,7 @@ function More(){
   <button class="btn ghost" style="margin:10px 20px 0;width:calc(100% - 40px)" onclick="openHelp('test')">🧪 Тест парсера</button>
   <button class="btn ghost" style="margin:10px 20px 0;width:calc(100% - 40px)" onclick="openHelp()">📲 Установка на экран «Домой»</button>
   <button class="btn bad" style="margin:10px 20px 20px;width:calc(100% - 40px)" onclick="resetSeed()">Сбросить к демо-данным</button>
-  <div class="hint" style="margin-top:16px">WORKOUT NTC v35 · iPhone 11 layout · данные только на этом устройстве${storageOK?"":" · ⚠️ хранилище недоступно"}</div>`;
+  <div class="hint" style="margin-top:16px">WORKOUT NTC v37 · iPhone 11 · home indicator 4px${storageOK?"":" · ⚠️ хранилище недоступно"}</div>`;
 }
 function resetSeed(){if(confirm("Заменить все данные демонстрационными?")){db=seed();save();render();toast("Демо-данные восстановлены");}}
 function runParserTest(){const sample="📅 ПОНЕДЕЛЬНИК: Ноги + Пресс + Кардио\n🔄 РАЗМИНКА (10 минут)\nКардио-разминка: Ходьба на дорожке в гору или эллипс.\nПодходы/время: 1 подход, 7 минут.\nТехника: Спина прямая, взгляд вперёд.\nСуставная гимнастика: Плавные вращения тазом, коленями, голеностопами.\n💪 ОСНОВНЫЕ УПРАЖНЕНИЯ (40–45 минут)\nЖим ногами в тренажёре\nПодходы/повторения: 3 × 12–15.\nТехника: Стопы выше центра платформы.\n🧘 ЗАМИНКА (5–7 минут)\nЛёгкая статическая растяжка: Растяжка квадрицепса.\nПоза ребёнка.";const parsed=parseText(sample);let html='<div class="helpblock"><b>🎯 Распознанные тренировки ('+parsed.length+'):</b><br>';if(!parsed.length){html+='<div style="color:var(--bad)">✗ Ничего не распознано</div>';}else{parsed.forEach(w=>{html+=`<div style="margin:8px 0;padding:10px;background:var(--surface-3);border-radius:10px"><b style="color:var(--accent)">📅 ${esc(w.title)}</b> <span style="color:var(--txt-3);font-size:11px">(${w.exercises.length} упр.)</span><br>`;w.exercises.forEach(e=>{const icon=e.section==='warmup'?'🔥':e.section==='cooldown'?'🧘':'💪';const ul=getUnitLabel(e.unit);html+=`<div style="margin:4px 0 4px 12px;font-size:12px">${icon} <b>${esc(e.name)}</b> — ${e.sets}×${e.reps} ${ul}${e.desc?' · '+esc(e.desc):''}</div>`;});html+='</div>';});}html+='</div>';return html;}
