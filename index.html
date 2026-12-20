@@ -277,7 +277,7 @@ textarea{min-height:120px;resize:vertical;line-height:1.5}
 if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(regs=>{regs.forEach(r=>r.unregister());});}
 if(window.caches){caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)));}
 
-const KEY="workoutNTC_v44";
+const KEY="workoutNTC_v45";
 let storageOK=true;
 try{localStorage.setItem("__t","1");localStorage.removeItem("__t");}catch(e){storageOK=false;}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -445,7 +445,7 @@ function Edit(){
     const cal=calcCalories(e);
     return `<div class="erow" data-eid="${e.id}"><span class="grip" style="color:var(--txt-3);cursor:grab">⠿</span><span class="nm">${esc(e.name)}<span class="sec-icon">${e.section==='warmup'?'🔥':e.section==='cooldown'?'🧘':e.section==='abs'?'🎯':'💪'}</span>${unitLabel?`<span class="unit-tag">${unitLabel}</span>`:''}${cal>0?`<span class="cal-tag">~${cal}</span>`:''}</span><div class="step"><button onclick="dStep('${e.id}','sets',-1)">−</button><span class="v">${e.sets}</span><button onclick="dStep('${e.id}','sets',1)">+</button></div><div class="step"><button onclick="dStep('${e.id}','reps',-1)">−</button><span class="v">${e.reps}</span><button onclick="dStep('${e.id}','reps',1)">+</button></div><button class="xdel" onclick="dDel('${e.id}')">✕</button></div>`;
   }).join("");
-  return `<div class="edit-wrap"><button class="backbtn" onclick="cancelEdit()">← Назад</button><h1 class="big" style="padding:0">${d.id?"Изменить":"Новый план"}</h1><label class="lbl">Дата</label><input type="date" value="${d.date}" onchange="draft.date=this.value"><label class="lbl">Название</label><input type="text" placeholder="Например: Понедельник · Ноги" value="${esc(d.title)}" oninput="draft.title=this.value"><label class="lbl">План текстом</label><textarea placeholder="📅 НЕДЕЛЯ 1 | ПОНЕДЕЛЬНИК: Ноги&#10;🔄 РАЗМИНКА&#10;🏋️ ОСНОВНЫЕ&#10;🎯 ПРЕСС&#10;🧘 ЗАМИНКА" oninput="draft.text=this.value">${esc(d.text)}</textarea><div class="hint">Формат: 📅 НЕДЕЛЯ N | ДЕНЬ: Название</div><button class="btn ghost" style="margin:16px 0 0" onclick="dParse()">⚡ Распознать</button><h2 class="section" style="margin:20px 0 10px;padding:0">Упражнения · ${d.exercises.length}</h2><div id="elist">${rows||`<div class="hint" style="margin:0">Пока нет упражнений</div>`}</div><div class="grid2" style="margin-top:12px"><input type="text" id="mName" placeholder="Название"><div style="display:flex;gap:6px"><div class="step" style="flex:1;justify-content:center;padding:8px"><button onclick="mStep('s',-1)">−</button><span class="v" id="mS">3</span><button onclick="mStep('s',1)">+</button></div><div class="step" style="flex:1;justify-content:center;padding:8px"><button onclick="mStep('r',-1)">−</button><span class="v" id="mR">12</span><button onclick="mStep('r',1)">+</button></div></div></div><button class="btn ghost sm" style="margin:10px 0 0" onclick="dManual()">+ Вручную</button><button class="btn ac lg" style="margin:16px 0 0" onclick="dSave()">${d.id?"Сохранить":"Создать"}</button></div>`;
+  return `<div class="edit-wrap"><button class="backbtn" onclick="cancelEdit()">← Назад</button><h1 class="big" style="padding:0">${d.id?"Изменить":"Новый план"}</h1><label class="lbl">Дата</label><input type="date" value="${d.date}" onchange="draft.date=this.value"><label class="lbl">Название</label><input type="text" placeholder="Например: Понедельник · Ноги" value="${esc(d.title)}" oninput="draft.title=this.value"><label class="lbl">План текстом</label><textarea placeholder="📅 НЕДЕЛЯ 1 | ПОНЕДЕЛЬНИК: Ноги&#10;🔄 РАЗМИНКА&#10;🏋️ ОСНОВНЫЕ УПРАЖНЕНИЯ&#10;🎯 ПРЕСС&#10;🧘 ЗАМИНКА" oninput="draft.text=this.value">${esc(d.text)}</textarea><div class="hint">Формат: 📅 НЕДЕЛЯ N | ДЕНЬ: Название</div><button class="btn ghost" style="margin:16px 0 0" onclick="dParse()">⚡ Распознать</button><h2 class="section" style="margin:20px 0 10px;padding:0">Упражнения · ${d.exercises.length}</h2><div id="elist">${rows||`<div class="hint" style="margin:0">Пока нет упражнений</div>`}</div><div class="grid2" style="margin-top:12px"><input type="text" id="mName" placeholder="Название"><div style="display:flex;gap:6px"><div class="step" style="flex:1;justify-content:center;padding:8px"><button onclick="mStep('s',-1)">−</button><span class="v" id="mS">3</span><button onclick="mStep('s',1)">+</button></div><div class="step" style="flex:1;justify-content:center;padding:8px"><button onclick="mStep('r',-1)">−</button><span class="v" id="mR">12</span><button onclick="mStep('r',1)">+</button></div></div></div><button class="btn ghost sm" style="margin:10px 0 0" onclick="dManual()">+ Вручную</button><button class="btn ac lg" style="margin:16px 0 0" onclick="dSave()">${d.id?"Сохранить":"Создать"}</button></div>`;
 }
 
 let mS=3,mR=12;
@@ -471,7 +471,6 @@ function normalizeExercise(rawName){if(!rawName)return null;const clean=rawName.
 function isBadName(n){const low=n.toLowerCase();if(/^(подходы|повторения|повторений|техника|отдых|цель|схема|пресс|кардио-разминка|кардио-блок|разминка|заминка|время|как делать|важно|вес|объем|объём|ккал)$/.test(low))return true;if(low.includes('подходы/повторения')||low.includes('подходы/время')||low.includes('основные упражнения')||low.includes('разминка')||low.includes('заминка')||low.includes('пресс'))return true;return false;}
 function cleanName(n){
   n=n.trim();
-  // Убираем суффиксы типа "(Суперсет 1)", "(Дроп-сет)"
   n=n.replace(/\s*\(Суперсет\s*\d+\)/i,'').trim();
   n=n.replace(/\s*\(Дроп-сет\)/i,'').trim();
   const normalized=normalizeExercise(n);
@@ -513,7 +512,7 @@ function parseWeight(content){
   return null;
 }
 
-// УЛУЧШЕННЫЙ парсинг заминки/разминки
+// ИСПРАВЛЕНО: timeRange → timeRangeMatch
 function parseCooldownTime(content){
   let sets=1,reps=40,unit='sec',kcal=null;
   const setMatch=content.match(/(\d+)\s*[–\-]\s*(\d+)\s*подход/i);
@@ -521,8 +520,8 @@ function parseCooldownTime(content){
   else{const setMatch2=content.match(/(\d+)\s+подход/i);if(setMatch2)sets=parseInt(setMatch2[1]);}
   const timeRangeMatch=content.match(/\(?\s*(\d+)\s*[–\-]\s*(\d+)\s*(секунд?|сек|минут?|мин)\s*\)?/i);
   if(timeRangeMatch){
-    reps=parseInt(timeRange[2]||timeRange[1]);
-    unit=/мин/i.test(timeRange[3])?'min':'sec';
+    reps=parseInt(timeRangeMatch[2]||timeRangeMatch[1]);
+    unit=/мин/i.test(timeRangeMatch[3])?'min':'sec';
   }else{
     const timeMatch=content.match(/(\d+)\s*(секунд?|сек|минут?|мин)/i);
     if(timeMatch){reps=parseInt(timeMatch[1]);unit=/мин/i.test(timeMatch[2])?'min':'sec';}
@@ -538,56 +537,31 @@ function extractTechDesc(line){
   return content;
 }
 
-// ===== ПЕРЕПИСАННЫЙ ПАРСЕР С ПОДДЕРЖКОЙ НЕДЕЛЬ =====
+// ИСПРАВЛЕННЫЙ ПАРСЕР
 function parseText(text){
   var workouts=[];
   var forbiddenList=[];
-  
-  // Паттерн 1: "📅 НЕДЕЛЯ 1 | ПОНЕДЕЛЬНИК: Ноги + Пресс"
-  var weekDayPattern=/📅\s*НЕДЕЛЯ\s+(\d+)\s*\|\s*([А-Яа-яЁё]+)\s*[:|]\s*([^\n]*)/g;
-  var weekDayMatches=[];
-  var m2;
-  while((m2=weekDayPattern.exec(text))!==null){
-    var weekNum=parseInt(m2[1]);
-    var dayName=m2[2].trim();
-    dayName=dayName.charAt(0).toUpperCase()+dayName.slice(1).toLowerCase();
-    var titlePart=(m2[3]||'').trim();
-    titlePart=titlePart.replace(/\)\s*$/,'').trim();
-    var fullTitle='Неделя '+weekNum+': '+dayName+(titlePart?' · '+titlePart:'');
-    weekDayMatches.push({week:weekNum,day:dayName,title:fullTitle,index:m2.index});
-  }
-  
-  // Паттерн 2: старый формат "📅 ПОНЕДЕЛЬНИК: Ноги"
   var dayPattern=/📅\s*([А-Яа-яЁё]+?)(?:\s*[:\(]|\s*$)([^\n]*)/g;
   var dayMatches=[];
   var m;
   while((m=dayPattern.exec(text))!==null){
-    var isWeekFormat=weekDayMatches.some(wm=>Math.abs(wm.index-m.index)<30);
-    if(isWeekFormat)continue;
     var dayName=m[1].trim();
-    if(/неделя/i.test(dayName))continue;
     dayName=dayName.charAt(0).toUpperCase()+dayName.slice(1).toLowerCase();
     var titlePart=(m[2]||'').trim();
     titlePart=titlePart.replace(/\)\s*$/,'').trim();
     var fullTitle=titlePart?dayName+': '+titlePart:dayName;
-    dayMatches.push({week:1,day:dayName,title:fullTitle,index:m.index});
+    dayMatches.push({day:dayName,title:fullTitle,index:m.index});
   }
+  if(dayMatches.length===0){dayMatches.push({day:'',title:'Тренировка',index:0});}
   
-  // Объединяем и сортируем
-  var allMatches=weekDayMatches.concat(dayMatches);
-  allMatches.sort((a,b)=>a.index-b.index);
-  
-  if(allMatches.length===0){allMatches.push({week:1,day:'',title:'Тренировка',index:0});}
-  
-  for(var d=0;d<allMatches.length;d++){
-    var startIdx=allMatches[d].index;
-    var endIdx=(d+1<allMatches.length)?allMatches[d+1].index:text.length;
+  for(var d=0;d<dayMatches.length;d++){
+    var startIdx=dayMatches[d].index;
+    var endIdx=(d+1<dayMatches.length)?dayMatches[d+1].index:text.length;
     var block=text.substring(startIdx,endIdx);
     var exercises=[];
     var lines=block.split('\n');
     var currentSection='main';
     var pendingName=null,pendingSection=null,pendingSets=3,pendingReps=10,pendingDesc='',pendingUnit='reps',pendingWeight=null,pendingRest=null,pendingKcal=null;
-    var weekNum=allMatches[d].week||1;
     
     function savePending(){
       if(!pendingName)return;
@@ -615,7 +589,7 @@ function parseText(text){
       var line=lines[i].trim();
       if(!line)continue;
       if(/^📅/.test(line))continue;
-      if(/^🟢|^🟡|^🟠|^🔴/.test(line))continue; // заголовки недель
+      if(/^🟢|^🟡|^🟠|^🔴/.test(line))continue;
       
       if(/🔄\s*РАЗМИНК/i.test(line)){currentSection='warmup';continue;}
       if(/🏋️\s*ОСНОВН/i.test(line)){currentSection='main';continue;}
@@ -653,12 +627,33 @@ function parseText(text){
         continue;
       }
       
-      // ИСПРАВЛЕНО: Ккал и Отдых на одной строке
+      // ИСПРАВЛЕНО: сначала Время (может содержать Ккал), потом Ккал
+      if(/^Время\s*:/i.test(line)&&pendingName){
+        var timeContent=line.replace(/^Время\s*:\s*/i,'').trim();
+        // Парсим время
+        var rangeMatch=timeContent.match(/(\d+)\s*[–\-]\s*(\d+)\s*(секунд?|сек|минут?|мин)/i);
+        var singleMatch=timeContent.match(/(\d+)\s*(секунд?|сек|минут?|мин)/i);
+        if(rangeMatch){
+          pendingSets=1;
+          pendingReps=Math.max(parseInt(rangeMatch[1]),parseInt(rangeMatch[2]));
+          pendingUnit=/мин/i.test(rangeMatch[3])?'min':'sec';
+        }else if(singleMatch){
+          pendingSets=1;
+          pendingReps=parseInt(singleMatch[1]);
+          pendingUnit=/мин/i.test(singleMatch[2])?'min':'sec';
+        }
+        // Парсим Ккал из той же строки
+        var kcalMatch=timeContent.match(/[Кк]кал\s*:\s*~?\s*(\d+)/i);
+        if(kcalMatch)pendingKcal=parseInt(kcalMatch[1]);
+        continue;
+      }
+      
+      // Ккал (отдельная строка или в конце описания)
       if(/[Кк]кал\s*:/i.test(line)){
         if(pendingName){
           var kcalContent=line;
-          var kcalMatch=kcalContent.match(/[Кк]кал\s*:\s*~?\s*(\d+)/i);
-          if(kcalMatch)pendingKcal=parseInt(kcalMatch[1]);
+          var kcalMatch2=kcalContent.match(/[Кк]кал\s*:\s*~?\s*(\d+)/i);
+          if(kcalMatch2)pendingKcal=parseInt(kcalMatch2[1]);
           var restMatch=kcalContent.match(/[Оо]тдых\s*:\s*(\d+)\s*[–\-]?\s*(\d*)\s*сек/i);
           if(restMatch)pendingRest=parseInt(restMatch[2]||restMatch[1]);
         }
@@ -675,24 +670,7 @@ function parseText(text){
         continue;
       }
       
-      // Время
-      if(/^Время\s*:/i.test(line)&&pendingName){
-        var timeContent=line.replace(/^Время\s*:\s*/i,'').trim();
-        var rangeMatch=timeContent.match(/(\d+)\s*[–\-]\s*(\d+)\s*(секунд?|сек|минут?|мин)/i);
-        var singleMatch=timeContent.match(/(\d+)\s*(секунд?|сек|минут?|мин)/i);
-        if(rangeMatch){
-          pendingSets=1;
-          pendingReps=Math.max(parseInt(rangeMatch[1]),parseInt(rangeMatch[2]));
-          pendingUnit=/мин/i.test(rangeMatch[3])?'min':'sec';
-        }else if(singleMatch){
-          pendingSets=1;
-          pendingReps=parseInt(singleMatch[1]);
-          pendingUnit=/мин/i.test(singleMatch[2])?'min':'sec';
-        }
-        continue;
-      }
-      
-      // Нумерованные упражнения (включая "5. Скручивания")
+      // Нумерованные упражнения
       var exerciseMatch=line.match(/^\d+\.\s*(.+)$/);
       if(exerciseMatch){
         savePending();
@@ -709,15 +687,27 @@ function parseText(text){
       
       if(line.length<maxLen&&!/^Подходы/i.test(line)&&!/^Отдых/i.test(line)&&!/^Цель/i.test(line)&&!/^Время/i.test(line)&&!/^Вес/i.test(line)&&!/^Объем/i.test(line)&&!/^Объём/i.test(line)&&!/^Техника/i.test(line)&&!/^Ккал/i.test(line)&&!/🔄|🏋️|💪|🎯|🧘|📅/.test(line)){
         var hasColon=line.indexOf(':');
-        var categoryPrefixes=['Кардио','Пресс','Разминка','Заминка','Бег','Ходьба','Вело','Эллипс','Гребля','Суставная','Суставная разминка','Прыжки'];
+        var categoryPrefixes=['Кардио','Пресс','Разминка','Заминка','Бег','Ходьба','Вело','Эллипс','Гребля','Суставная','Суставная разминка','Прыжки','Прыжки на скакалке'];
         var isCategoryLine=false;
+        var matchedCategory='';
         for(var ci=0;ci<categoryPrefixes.length;ci++){
-          if(line.toLowerCase().indexOf(categoryPrefixes[ci].toLowerCase()+':')===0){isCategoryLine=true;break;}
+          if(line.toLowerCase().indexOf(categoryPrefixes[ci].toLowerCase()+':')===0){
+            isCategoryLine=true;
+            matchedCategory=categoryPrefixes[ci];
+            break;
+          }
         }
         var exerciseName,extraDesc='';
         if(isCategoryLine&&hasColon>0){
-          exerciseName=line.substring(hasColon+1).trim();
-          exerciseName=exerciseName.replace(/^[«""]+|[»""]+$/g,'').trim();
+          var rightPart=line.substring(hasColon+1).trim();
+          rightPart=rightPart.replace(/^[«""]+|[»""]+$/g,'').trim();
+          // ИСПРАВЛЕНО: если правая часть слишком длинная (>50 символов), это описание, а не название
+          if(rightPart.length>50){
+            exerciseName=matchedCategory;
+            extraDesc=rightPart;
+          }else{
+            exerciseName=rightPart;
+          }
         }else if(hasColon>0){
           exerciseName=line.substring(0,hasColon).trim();
           extraDesc=line.substring(hasColon+1).trim();
@@ -732,7 +722,6 @@ function parseText(text){
           
           var shouldStartNew=!prevLine||/🔄|🏋️|💪|🎯|🧘|📅/.test(prevLine)||/^\d+\./.test(prevLine)||prevIsParam||(prevIsExerciseName&&!prevIsParam);
           
-          // В заминке/разминке каждая строка с двоеточием — новое упражнение
           if(isCooldownOrWarmup&&hasColon>0)shouldStartNew=true;
           
           if(shouldStartNew){
@@ -749,12 +738,11 @@ function parseText(text){
                 if(cdTime.kcal)pendingKcal=cdTime.kcal;
               }
             }else{
-              if(isCooldownOrWarmup){pendingSets=1;pendingReps=40;pendingDesc='';pendingUnit='sec';}
+              if(isCooldownOrWarmup){pendingSets=1;pendingReps=60;pendingDesc='';pendingUnit='sec';}
               else{pendingSets=3;pendingReps=10;pendingDesc='';pendingUnit='reps';}
             }
           }else if(pendingName&&extraDesc){
             pendingDesc=(pendingDesc?pendingDesc+' ':'')+extraDesc;
-            // Проверяем есть ли в extraDesc ккал
             var kcalInDesc=extraDesc.match(/[Кк]кал\s*:\s*~?\s*(\d+)/i);
             if(kcalInDesc)pendingKcal=parseInt(kcalInDesc[1]);
           }
@@ -762,51 +750,13 @@ function parseText(text){
       }
     }
     savePending();
-    
-    if(exercises.length>0){
-      // Вычисляем дату на основе недели и дня
-      var dayName=allMatches[d].day;
-      var workoutDate=weekNum>1?getWeekDayDate(weekNum,dayName):dateForWeekday(dayName);
-      workouts.push({week:weekNum,day:dayName,date:workoutDate,title:allMatches[d].title,exercises:exercises});
-    }
+    if(exercises.length>0){workouts.push({day:dayMatches[d].day,title:dayMatches[d].title,exercises:exercises});}
   }
   parseText.forbiddenFound=forbiddenList;
   return workouts;
 }
 
-function dParse(){
-  const text=draft.text;
-  if(!text){toast("Введите текст плана",null,true);return;}
-  const parsed=parseText(text);
-  if(!parsed.length){toast("Не распознано",null,true);return;}
-  const forbidden=parseText.forbiddenFound||[];
-  if(forbidden.length>0){toast("⚠️ Исключено: "+forbidden.join(", "),null,true);}
-  
-  if(parsed.length===1){
-    draft.exercises.push(...parsed[0].exercises);
-    draft.text="";
-    sfx.set();buzz(12);
-    refreshEList();
-    toast(`Добавлено: ${parsed[0].exercises.length} упр.`);
-    return;
-  }
-  
-  const totalEx=parsed.reduce((s,w)=>s+w.exercises.length,0);
-  const names=parsed.map(w=>w.title).join(", ");
-  if(confirm(`Найдено ${parsed.length} тренировок (${totalEx} упражнений):\n${names}\n\nСоздать их все сразу?`)){
-    if(draft.exercises.length>0){
-      if(!draft.date)draft.date=dISO(0);
-      db.push({id:uid(),date:draft.date,title:draft.title||parsed[0].title,exercises:draft.exercises,completedAt:null});
-    }
-    parsed.forEach((w)=>{
-      db.push({id:uid(),date:w.date,title:w.title,exercises:w.exercises,completedAt:null});
-    });
-    db.sort((a,b)=>a.date.localeCompare(b.date));
-    save();sfx.done();buzz(20);
-    draft=null;route=null;render();
-    toast(`Создано тренировок: ${parsed.length}`);
-  }
-}
+function dParse(){const text=draft.text;if(!text){toast("Введите текст плана",null,true);return;}const parsed=parseText(text);if(!parsed.length){toast("Не распознано",null,true);return;}const forbidden=parseText.forbiddenFound||[];if(forbidden.length>0){toast("⚠️ Исключено: "+forbidden.join(", "),null,true);}if(parsed.length===1){draft.exercises.push(...parsed[0].exercises);draft.text="";sfx.set();buzz(12);refreshEList();toast(`Добавлено: ${parsed[0].exercises.length} упр.`);return;}const totalEx=parsed.reduce((s,w)=>s+w.exercises.length,0);const names=parsed.map(w=>w.title).join(", ");if(confirm(`Найдено ${parsed.length} тренировок (${totalEx} упражнений):\n${names}\n\nСоздать их все сразу?`)){if(draft.exercises.length>0){if(!draft.date)draft.date=dISO(0);db.push({id:uid(),date:draft.date,title:draft.title||parsed[0].title,exercises:draft.exercises,completedAt:null});}parsed.forEach((w)=>{const date=w.day?dateForWeekday(w.day):dISO(0);db.push({id:uid(),date:date,title:w.title,exercises:w.exercises,completedAt:null});});db.sort((a,b)=>a.date.localeCompare(b.date));save();sfx.done();buzz(20);draft=null;route=null;render();toast(`Создано тренировок: ${parsed.length}`);}}
 function dManual(){const n=document.getElementById("mName").value.trim();if(!n){toast("Введите название упражнения",null,true);return;}draft.exercises.push({id:uid(),name:n,sets:mS,reps:mR,done:0,desc:"",section:"main",unit:"reps"});sfx.set();refreshEList();}
 function dSave(){if(!draft.exercises.length){toast("Добавьте хотя бы одно упражнение",null,true);return;}if(!draft.date)draft.date=dISO(0);if(draft.id){const w=db.find(x=>x.id===draft.id);w.date=draft.date;w.title=draft.title;w.exercises=draft.exercises;w.completedAt=isDone(w)?(w.completedAt||Date.now()):null;}else db.push({id:uid(),date:draft.date,title:draft.title,exercises:draft.exercises,completedAt:null});db.sort((a,b)=>a.date.localeCompare(b.date));save();sfx.done();buzz(20);const id=draft.id||db[db.length-1].id;draft=null;route={name:"session",id};render();toast("План сохранён");}
 function cancelEdit(){draft=null;route=null;render();}
@@ -952,14 +902,14 @@ async function shareToCalendar(){const workouts=filtered();if(!workouts.length){
 
 const ACC={cyan:["#7DD3C0","#A8E6D8"],orange:["#F4845F","#F7A07E"],lime:["#D4FF3F","#E8FF8A"],lavender:["#B8A9E8","#CDB4DB"],peach:["#FFB5A7","#FFCBA4"],sky:["#87CEEB","#A8D8EA"],rose:["#F4ACB7","#FFB6C1"],mint:["#A7D7C5","#B8E0D2"]};
 function setAccent(k){settings.accent=k;const[a,b]=ACC[k];document.documentElement.style.setProperty("--accent",a);document.documentElement.style.setProperty("--accent-2",b);save();render();buzz(8);}
-function More(){const restOpts=[0,30,45,60,90,120,180];const accentNames={cyan:'Мята',orange:'Персик',lime:'Лайм',lavender:'Лаванда',peach:'Персик',sky:'Небо',rose:'Роза',mint:'Мята'};return `<div class="cap">Настройки</div><h1 class="big">Ещё</h1><div class="setrow rev"><div><div class="l">Звук</div><div class="s">Сигналы</div></div><button class="switch ${settings.sound?"on":""}" onclick="toggleSound()"></button></div><div class="setrow rev" style="--i:1"><div><div class="l">Вибрация</div><div class="s">Отклик</div></div><button class="switch ${settings.haptics?"on":""}" onclick="settings.haptics=!settings.haptics;save();render()"></button></div><div class="setrow rev" style="--i:2"><div><div class="l">Отдых</div><div class="s">Таймер</div></div><select onchange="settings.rest=+this.value;save();toast(this.value+' с')">${restOpts.map(o=>`<option value="${o}" ${settings.rest===o?"selected":""}>${o===0?"Выкл":o+" с"}</option>`).join("")}</select></div><div class="setrow rev" style="--i:3"><div style="flex:1"><div class="l">Акцент</div><div class="s">Цвет</div></div><div class="accents">${Object.entries(ACC).map(([k,[a]])=>`<button class="acc ${settings.accent===k?"on":""}" style="background:${a}" title="${accentNames[k]||k}" onclick="setAccent('${k}')"></button>`).join("")}</div></div><h2 class="section">Данные</h2><div class="grid2 rev" style="--i:4;padding:0 16px"><button class="btn ghost" onclick="openHelp('export')">⬆ Экспорт</button><button class="btn ghost" onclick="openHelp('import')">⬇ Импорт</button></div><button class="btn ac" style="margin:8px 16px 0" onclick="shareToCalendar()">📅 Календарь</button><button class="btn ghost" style="margin:8px 16px 0" onclick="openHelp('test')">🧪 Тест</button><button class="btn ghost" style="margin:8px 16px 0" onclick="openHelp()">📲 Установка</button><button class="btn bad" style="margin:8px 16px 16px" onclick="resetSeed()">Сброс</button><div class="hint" style="margin:12px 16px 0">WORKOUT v44 · недели + ккал${storageOK?"":" · ⚠️ хранилище"}</div>`;}
+function More(){const restOpts=[0,30,45,60,90,120,180];const accentNames={cyan:'Мята',orange:'Персик',lime:'Лайм',lavender:'Лаванда',peach:'Персик',sky:'Небо',rose:'Роза',mint:'Мята'};return `<div class="cap">Настройки</div><h1 class="big">Ещё</h1><div class="setrow rev"><div><div class="l">Звук</div><div class="s">Сигналы</div></div><button class="switch ${settings.sound?"on":""}" onclick="toggleSound()"></button></div><div class="setrow rev" style="--i:1"><div><div class="l">Вибрация</div><div class="s">Отклик</div></div><button class="switch ${settings.haptics?"on":""}" onclick="settings.haptics=!settings.haptics;save();render()"></button></div><div class="setrow rev" style="--i:2"><div><div class="l">Отдых</div><div class="s">Таймер</div></div><select onchange="settings.rest=+this.value;save();toast(this.value+' с')">${restOpts.map(o=>`<option value="${o}" ${settings.rest===o?"selected":""}>${o===0?"Выкл":o+" с"}</option>`).join("")}</select></div><div class="setrow rev" style="--i:3"><div style="flex:1"><div class="l">Акцент</div><div class="s">Цвет</div></div><div class="accents">${Object.entries(ACC).map(([k,[a]])=>`<button class="acc ${settings.accent===k?"on":""}" style="background:${a}" title="${accentNames[k]||k}" onclick="setAccent('${k}')"></button>`).join("")}</div></div><h2 class="section">Данные</h2><div class="grid2 rev" style="--i:4;padding:0 16px"><button class="btn ghost" onclick="openHelp('export')">⬆ Экспорт</button><button class="btn ghost" onclick="openHelp('import')">⬇ Импорт</button></div><button class="btn ac" style="margin:8px 16px 0" onclick="shareToCalendar()">📅 Календарь</button><button class="btn ghost" style="margin:8px 16px 0" onclick="openHelp('test')">🧪 Тест</button><button class="btn ghost" style="margin:8px 16px 0" onclick="openHelp()">📲 Установка</button><button class="btn bad" style="margin:8px 16px 16px" onclick="resetSeed()">Сброс</button><div class="hint" style="margin:12px 16px 0">WORKOUT v45 · исправлен парсер${storageOK?"":" · ⚠️ хранилище"}</div>`;}
 function resetSeed(){if(confirm("Сбросить?")){db=seed();save();render();toast("Сброшено");}}
-function runParserTest(){const sample="📅 НЕДЕЛЯ 1 | ПОНЕДЕЛЬНИК: Ноги\n🔄 РАЗМИНКА\nБег на дорожке.\nВремя: 5–7 минут. Ккал: ~80.\n🏋️ ОСНОВНЫЕ\nПриседания со штангой\nВес: 40–50 кг.\nОбъем: 3 × 10. Отдых 90 сек.\nКкал: ~70.\n🧘 ЗАМИНКА\nСкладка: Сидя на полу (30–40 сек). Ккал: ~5.\nВис на турнике: 2–3 подхода по 30–40 секунд. Ккал: ~10.";const parsed=parseText(sample);let html='<div class="helpblock"><b>🎯 Распознано ('+parsed.length+'):</b><br>';if(!parsed.length){html+='<div style="color:var(--bad)">✗</div>';}else{parsed.forEach(w=>{const cal=workoutCalories(w);html+=`<div style="margin:6px 0;padding:8px;background:var(--surface-3);border-radius:8px"><b style="color:var(--accent)">📅 ${esc(w.title)}</b> <span style="color:var(--txt-3);font-size:10px">(${fmt(w.date)} · ${w.exercises.length} упр. · 🔥${cal})</span><br>`;w.exercises.forEach(e=>{const icon=e.section==='warmup'?'🔥':e.section==='cooldown'?'🧘':e.section==='abs'?'🎯':'💪';const ul=getUnitLabel(e.unit);const calE=calcCalories({...e,done:e.sets});html+=`<div style="margin:3px 0 3px 10px;font-size:11px">${icon} <b>${esc(e.name)}</b> ${e.sets}×${e.reps} ${ul}${calE>0?' 🔥'+calE:''}${e.desc?' · '+esc(e.desc.substring(0,60)):''}</div>`;});html+='</div>';});}html+='</div>';return html;}
-function openHelp(mode){const s=document.getElementById("sheet");let body="";if(mode==="test"){body=`<div class="cap">Диагностика</div><h1 class="big" style="font-size:20px;padding:0 0 12px">Тест парсера</h1>${runParserTest()}`;}else if(mode==="export"){const json=JSON.stringify({workouts:db,weight:weightData,settings});body=`<div class="cap">Экспорт</div><h1 class="big" style="font-size:20px;padding:0 0 12px">Данные</h1><div class="hint">Скопируйте JSON.</div><textarea id="expTa" readonly style="min-height:120px;margin:10px 0;font-family:ui-monospace,Menlo,monospace;font-size:10px">${esc(json)}</textarea><button class="btn ac" style="margin:10px 0" onclick="copyExport()">Копировать</button><button class="btn ghost" style="margin:6px 0" onclick="downloadExport()">Скачать</button>`;}else if(mode==="import"){body=`<div class="cap">Импорт</div><h1 class="big" style="font-size:20px;padding:0 0 12px">Восстановить</h1><textarea id="impTa" placeholder='{"workouts":[...]}' style="min-height:120px;margin:10px 0;font-family:ui-monospace,Menlo,monospace;font-size:10px"></textarea><button class="btn ac" style="margin:10px 0" onclick="doImport()">Импорт</button>`;}else{body=`<div class="cap">О приложении</div><h1 class="big" style="font-size:20px;padding:0 0 12px">WORKOUT <em>AI</em></h1><div class="helpblock"><b>Планируй · Тренируйся</b><div style="margin-top:6px">WORKOUT — фитнес-ассистент. Работает с ИИ.</div></div><div class="helpblock"><b>📋 Пример</b><div class="codebox" style="margin-top:6px">📅 НЕДЕЛЯ 1 | ПОНЕДЕЛЬНИК: Ноги
+function runParserTest(){const sample="📅 НЕДЕЛЯ 1 | ПОНЕДЕЛЬНИК: Ноги\n🔄 РАЗМИНКА\nБег на дорожке.\nВремя: 5–7 минут. Ккал: ~80.\nСуставная разминка: Вращения тазом, коленями, голеностопами, плечами.\nВремя: 3 минуты. Ккал: ~15.\n🏋️ ОСНОВНЫЕ УПРАЖНЕНИЯ\nПриседания со штангой\nВес: 40–50 кг.\nОбъем: 3 × 10. Отдых 90 сек.\nТехника: Гриф на трапециях.\nКкал: ~70.\n🎯 ПРЕСС\nПланка на предплечьях\nОбъем: 3 × 45 сек. Отдых 45 сек.\nТехника: Тело — прямая линия.\nКкал: ~20.\n🧘 ЗАМИНКА\nСкладка: Сидя на полу, ноги прямые. Медленно тянитесь руками к стопам (30–40 сек). Ккал: ~5.\nРастяжка бедер: Глубокий выпад на одно колено + поза «бабочка» (по 30–40 сек). Ккал: ~10.\nВис на турнике: 2–3 подхода по 30–40 секунд. Полное расслабление. Ккал: ~10.";const parsed=parseText(sample);let html='<div class="helpblock"><b>🎯 Распознано ('+parsed.length+'):</b><br>';if(!parsed.length){html+='<div style="color:var(--bad)">✗</div>';}else{parsed.forEach(w=>{const cal=workoutCalories(w);html+=`<div style="margin:6px 0;padding:8px;background:var(--surface-3);border-radius:8px"><b style="color:var(--accent)">📅 ${esc(w.title)}</b> <span style="color:var(--txt-3);font-size:10px">(${w.exercises.length} упр. · 🔥${cal})</span><br>`;w.exercises.forEach(e=>{const icon=e.section==='warmup'?'🔥':e.section==='cooldown'?'🧘':e.section==='abs'?'🎯':'💪';const ul=getUnitLabel(e.unit);const calE=calcCalories({...e,done:e.sets});html+=`<div style="margin:3px 0 3px 10px;font-size:11px">${icon} <b>${esc(e.name)}</b> ${e.sets}×${e.reps} ${ul}${calE>0?' 🔥'+calE:''}${e.desc?' · '+esc(e.desc.substring(0,60)):''}</div>`;});html+='</div>';});}html+='</div>';return html;}
+function openHelp(mode){const s=document.getElementById("sheet");let body="";if(mode==="test"){body=`<div class="cap">Диагностика</div><h1 class="big" style="font-size:20px;padding:0 0 12px">Тест парсера</h1>${runParserTest()}`;}else if(mode==="export"){const json=JSON.stringify({workouts:db,weight:weightData,settings});body=`<div class="cap">Экспорт</div><h1 class="big" style="font-size:20px;padding:0 0 12px">Данные</h1><div class="hint">Скопируйте JSON.</div><textarea id="expTa" readonly style="min-height:120px;margin:10px 0;font-family:ui-monospace,Menlo,monospace;font-size:10px">${esc(json)}</textarea><button class="btn ac" style="margin:10px 0" onclick="copyExport()">Копировать</button><button class="btn ghost" style="margin:6px 0" onclick="downloadExport()">Скачать</button>`;}else if(mode==="import"){body=`<div class="cap">Импорт</div><h1 class="big" style="font-size:20px;padding:0 0 12px">Восстановить</h1><textarea id="impTa" placeholder='{"workouts":[...]}' style="min-height:120px;margin:10px 0;font-family:ui-monospace,Menlo,monospace;font-size:10px"></textarea><button class="btn ac" style="margin:10px 0" onclick="doImport()">Импорт</button>`;}else{body=`<div class="cap">О приложении</div><h1 class="big" style="font-size:20px;padding:0 0 12px">WORKOUT <em>AI</em></h1><div class="helpblock"><b>Планируй · Тренируйся</b><div style="margin-top:6px">WORKOUT — фитнес-ассистент. Работает с ИИ.</div></div><div class="helpblock"><b>🤝 С ИИ</b><div style="margin-top:6px">Скопируй пример → отправь ИИ → вставь через <b>+</b> → <b>⚡</b>.</div></div><div class="helpblock"><b>📋 Пример</b><div class="codebox" style="margin-top:6px">📅 НЕДЕЛЯ 1 | ПОНЕДЕЛЬНИК: Ноги
 🔄 РАЗМИНКА
 Бег на дорожке.
 Время: 5–7 минут. Ккал: ~80.
-🏋️ ОСНОВНЫЕ
+🏋️ ОСНОВНЫЕ УПРАЖНЕНИЯ
 Приседания со штангой
 Вес: 40–50 кг.
 Объем: 3 × 10. Отдых 90 сек.
