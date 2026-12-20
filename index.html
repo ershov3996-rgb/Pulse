@@ -231,8 +231,6 @@ textarea{min-height:140px;resize:vertical;line-height:1.5}
 .ex-timer-btns .btn{width:auto;flex:1;min-width:80px;max-width:160px}
 .ex-timer-progress{height:4px;background:var(--surface-3);border-radius:2px;margin-top:20px;overflow:hidden;position:relative}
 .ex-timer-progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width 1s linear;border-radius:2px}
-
-/* Модальное окно для ввода веса */
 #weightModal{position:fixed;inset:0;z-index:35;display:none;place-items:center;background:rgba(0,0,0,0.85);backdrop-filter:blur(10px)}
 #weightModal.open{display:grid}
 #weightModal .modal-box{background:var(--surface-2);border:1px solid var(--line);border-radius:24px;padding:24px;max-width:320px;width:90%;text-align:center}
@@ -308,7 +306,7 @@ if(window.caches){
   caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)));
 }
 
-const KEY="workoutNTC_v31";
+const KEY="workoutNTC_v32";
 let storageOK=true;
 try{localStorage.setItem("__t","1");localStorage.removeItem("__t");}catch(e){storageOK=false;}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -674,7 +672,6 @@ function Weight(){const entries=Object.entries(weightData).sort((a,b)=>b[0].loca
 
 function renderWeightChart(entries){if(entries.length<2){return `<div class="chart rev" style="--i:2"><div class="ct">График веса</div><div class="cs">Нужно минимум 2 измерения</div><div style="text-align:center;padding:30px;color:var(--txt-3);font-size:40px">📈</div></div>`;}const last12=entries.slice(0,12).reverse();const values=last12.map(e=>parseFloat(e[1]));const minV=Math.min(...values)-1;const maxV=Math.max(...values)+1;const range=maxV-minV||1;const W=100,H=60,padX=8,padY=8;const chartW=W-2*padX;const chartH=H-2*padY;const points=last12.map((e,i)=>{const x=padX+(i/(last12.length-1))*chartW;const y=padY+chartH-(values[i]-minV)/range*chartH;return {x,y,date:e[0],val:values[i]};});const pathD=points.map((p,i)=>(i===0?'M':'L')+p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ');const areaD=pathD+` L${points[points.length-1].x.toFixed(1)},${(padY+chartH).toFixed(1)} L${points[0].x.toFixed(1)},${(padY+chartH).toFixed(1)} Z`;const labels=last12.map((e,i)=>{if(i%Math.max(1,Math.floor(last12.length/4))!==0 && i!==last12.length-1)return '';const d=new Date(e[0]+"T12:00:00");const x=padX+(i/(last12.length-1))*chartW;return `<text x="${x.toFixed(1)}" y="${(H-1).toFixed(1)}" text-anchor="middle" style="fill:var(--txt-3)" font-size="3.5" font-weight="800">${d.getDate()}.${String(d.getMonth()+1).padStart(2,'0')}</text>`;}).join('');const dots=points.map(p=>`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="1.5" style="fill:var(--ok);filter:drop-shadow(0 0 2px var(--ok))"/>`).join('');return `<div class="chart rev" style="--i:2"><div class="ct">Динамика за ${last12.length} измерений</div><div class="cs">мин: ${minV.toFixed(1)} кг · макс: ${maxV.toFixed(1)} кг</div><svg viewBox="0 0 ${W} ${H+5}" width="100%" style="display:block"><defs><linearGradient id="wg" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="var(--ok)" stop-opacity="0.3"/><stop offset="100%" stop-color="var(--ok)" stop-opacity="0"/></linearGradient></defs><path d="${areaD}" style="fill:url(#wg)"/><path d="${pathD}" style="fill:none;stroke:var(--ok);stroke-width:0.8;stroke-linecap:round;stroke-linejoin:round"/>${dots}${labels}</svg></div>`;}
 
-// Кастомное модальное окно для ввода веса
 function addWeight(){
   const today=todayISO();
   const current=weightData[today];
@@ -714,6 +711,60 @@ function applyProgressRules(baseWorkout,weekNum,rules){const weekRule=rules[week
 function previewProgress(){if(!progressData.selectedIds.length){toast("Выберите хотя бы одну тренировку",null,true);return;}if(!progressData.rules){toast("Введите правила прогрессии",null,true);return;}const weeks=progressData.weeks;const rules=parseProgressRules(progressData.rules,weeks);let html='<div class="helpblock"><b>📋 Предпросмотр:</b><br>';html+=`<div style="margin:8px 0;color:var(--txt-2)">Тренировок: <b style="color:var(--txt)">${progressData.selectedIds.length}</b> · Недель: <b style="color:var(--txt)">${weeks}</b> · Итого: <b style="color:var(--accent)">${progressData.selectedIds.length*weeks}</b></div>`;progressData.selectedIds.forEach(id=>{const baseWorkout=db.find(w=>w.id===id);if(!baseWorkout)return;html+=`<div style="margin-top:12px;padding:12px;background:var(--surface-3);border-radius:12px"><b style="color:var(--accent);font-size:12px;letter-spacing:0.1em;text-transform:uppercase">📅 ${esc(baseWorkout.title)}</b> <span style="color:var(--txt-3);font-size:11px">(${fmt(baseWorkout.date)})</span>`;for(let w=1;w<=weeks;w++){const weekWorkout=applyProgressRules(baseWorkout,w,rules);const weekRule=rules[w-1];html+=`<div class="progress-card"><div class="week-num">Неделя ${w} · ${fmt(weekWorkout.date)}</div>${weekRule?`<div class="week-desc">${esc(weekRule.desc)}</div>`:'<div class="week-desc">Без изменений</div>'}<div class="changes">`;weekWorkout.exercises.slice(0,4).forEach(ex=>{const ul=getUnitLabel(ex.unit);html+=`<div><b>${esc(ex.name)}</b>: ${ex.sets}×${ex.reps} ${ul}${ex.desc?' · '+esc(ex.desc):''}</div>`;});if(weekWorkout.exercises.length>4)html+=`<div style="color:var(--txt-3)">... и ещё ${weekWorkout.exercises.length-4}</div>`;html+=`</div></div>`;}html+='</div>';});html+='</div>';document.getElementById('progressPreview').innerHTML=html;}
 function generateProgress(){if(!progressData.selectedIds.length){toast("Выберите хотя бы одну тренировку",null,true);return;}if(!progressData.rules){toast("Введите правила прогрессии",null,true);return;}const weeks=progressData.weeks;const rules=parseProgressRules(progressData.rules,weeks);const totalNew=progressData.selectedIds.length*weeks;const baseIdsToRemove=[...progressData.selectedIds];if(!confirm(`Создать ${totalNew} тренировок (${progressData.selectedIds.length} × ${weeks} недель)?\n\nБазовые тренировки будут заменены.`))return;progressData.selectedIds.forEach(id=>{const baseWorkout=db.find(w=>w.id===id);if(!baseWorkout)return;for(let w=1;w<=weeks;w++){const weekWorkout=applyProgressRules(baseWorkout,w,rules);db.push(weekWorkout);}});db=db.filter(w=>!baseIdsToRemove.includes(w.id));db.sort((a,b)=>a.date.localeCompare(b.date));save();sfx.done();buzz(20);progressData.selectedIds=[];toast(`Создано ${totalNew} тренировок`);setTab('list');}
 
+// ===== ЭКСПОРТ В КАЛЕНДАРЬ =====
+async function shareToCalendar(){
+  const workouts = filtered();
+  if(!workouts.length){toast("Нет тренировок для экспорта",null,true);return;}
+  
+  let ics = "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//WORKOUT//RU\n";
+  
+  workouts.forEach(w => {
+    const dateStr = w.date.replace(/-/g, '');
+    const exercisesList = w.exercises
+      .map(e => {
+        const unit = e.unit === 'min' ? 'мин' : e.unit === 'sec' ? 'сек' : 'раз';
+        return `• ${e.name}: ${e.sets}×${e.reps} ${unit}`;
+      })
+      .join('\\n');
+    
+    ics += "BEGIN:VEVENT\n";
+    ics += `DTSTART;VALUE=DATE:${dateStr}\n`;
+    ics += `DTEND;VALUE=DATE:${dateStr}\n`;
+    ics += `SUMMARY:${w.title || "Тренировка"}\n`;
+    ics += `DESCRIPTION:${exercisesList}\n`;
+    ics += `UID:${w.id}@workout-app\n`;
+    ics += "END:VEVENT\n";
+  });
+  
+  ics += "END:VCALENDAR";
+  
+  const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+  const file = new File([blob], "workout-plan.ics", { type: "text/calendar" });
+  
+  if(navigator.share && navigator.canShare && navigator.canShare({ files: [file] })){
+    try{
+      await navigator.share({
+        files: [file],
+        title: "План тренировок",
+        text: "Добавить в Календарь"
+      });
+      toast("Отправлено в Календарь ✓");
+    }catch(err){
+      if(err.name !== "AbortError"){
+        toast("Ошибка: " + err.message, null, true);
+      }
+    }
+  }else{
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "workout-plan.ics";
+    a.click();
+    URL.revokeObjectURL(url);
+    toast("Файл скачан. Откройте его — iOS предложит добавить в Календарь");
+  }
+}
+
 const ACC={
   cyan:["#7DD3C0","#A8E6D8"],
   orange:["#F4845F","#F7A07E"],
@@ -726,7 +777,7 @@ const ACC={
 };
 
 function setAccent(k){settings.accent=k;const[a,b]=ACC[k];document.documentElement.style.setProperty("--accent",a);document.documentElement.style.setProperty("--accent-2",b);save();render();buzz(8);}
-function More(){const restOpts=[0,30,45,60,90,120,180];const accentNames={cyan:'Мята',orange:'Персиковый',lime:'Лайм',lavender:'Лаванда',peach:'Персик',sky:'Небо',rose:'Роза',mint:'Мята светлая'};return `<div class="cap">Настройки</div><h1 class="big">Ещё <em>возможности</em></h1><div class="setrow rev"><div><div class="l">Звук</div><div class="s">Сигналы подходов, отдыха и финиша</div></div><button class="switch ${settings.sound?"on":""}" onclick="toggleSound()"></button></div><div class="setrow rev" style="--i:1"><div><div class="l">Вибрация</div><div class="s">Тактильный отклик</div></div><button class="switch ${settings.haptics?"on":""}" onclick="settings.haptics=!settings.haptics;save();render()"></button></div><div class="setrow rev" style="--i:2"><div><div class="l">Отдых между подходами</div><div class="s">Таймер после подхода</div></div><select onchange="settings.rest=+this.value;save();toast('Отдых: '+this.value+' с')">${restOpts.map(o=>`<option value="${o}" ${settings.rest===o?"selected":""}>${o===0?"Выкл":o+" с"}</option>`).join("")}</select></div><div class="setrow rev" style="--i:3"><div style="flex:1"><div class="l">Акцент интерфейса</div><div class="s">Цвет колец, кнопок и графиков</div></div><div class="accents">${Object.entries(ACC).map(([k,[a]])=>`<button class="acc ${settings.accent===k?"on":""}" style="background:${a}" title="${accentNames[k]||k}" onclick="setAccent('${k}')"></button>`).join("")}</div></div><h2 class="section">Данные</h2><div class="grid2 rev" style="--i:4"><button class="btn ghost" onclick="openHelp('export')">⬆ Экспорт JSON</button><button class="btn ghost" onclick="openHelp('import')">⬇ Импорт JSON</button></div><button class="btn ghost" style="margin:10px 20px 0;width:calc(100% - 40px)" onclick="openHelp('test')">🧪 Тест парсера</button><button class="btn ghost" style="margin:10px 20px 0;width:calc(100% - 40px)" onclick="openHelp()">📲 Установка на экран «Домой»</button><button class="btn bad" style="margin:10px 20px 20px;width:calc(100% - 40px)" onclick="resetSeed()">Сбросить к демо-данным</button><div class="hint" style="margin-top:16px">WORKOUT NTC v31 · автономная PWA · данные только на этом устройстве${storageOK?"":" · ⚠️ хранилище недоступно"}</div>`;}
+function More(){const restOpts=[0,30,45,60,90,120,180];const accentNames={cyan:'Мята',orange:'Персиковый',lime:'Лайм',lavender:'Лаванда',peach:'Персик',sky:'Небо',rose:'Роза',mint:'Мята светлая'};return `<div class="cap">Настройки</div><h1 class="big">Ещё <em>возможности</em></h1><div class="setrow rev"><div><div class="l">Звук</div><div class="s">Сигналы подходов, отдыха и финиша</div></div><button class="switch ${settings.sound?"on":""}" onclick="toggleSound()"></button></div><div class="setrow rev" style="--i:1"><div><div class="l">Вибрация</div><div class="s">Тактильный отклик</div></div><button class="switch ${settings.haptics?"on":""}" onclick="settings.haptics=!settings.haptics;save();render()"></button></div><div class="setrow rev" style="--i:2"><div><div class="l">Отдых между подходами</div><div class="s">Таймер после подхода</div></div><select onchange="settings.rest=+this.value;save();toast('Отдых: '+this.value+' с')">${restOpts.map(o=>`<option value="${o}" ${settings.rest===o?"selected":""}>${o===0?"Выкл":o+" с"}</option>`).join("")}</select></div><div class="setrow rev" style="--i:3"><div style="flex:1"><div class="l">Акцент интерфейса</div><div class="s">Цвет колец, кнопок и графиков</div></div><div class="accents">${Object.entries(ACC).map(([k,[a]])=>`<button class="acc ${settings.accent===k?"on":""}" style="background:${a}" title="${accentNames[k]||k}" onclick="setAccent('${k}')"></button>`).join("")}</div></div><h2 class="section">Данные</h2><div class="grid2 rev" style="--i:4"><button class="btn ghost" onclick="openHelp('export')">⬆ Экспорт JSON</button><button class="btn ghost" onclick="openHelp('import')">⬇ Импорт JSON</button></div><button class="btn ac" style="margin:10px 20px 0;width:calc(100% - 40px)" onclick="shareToCalendar()">📅 Экспорт в Календарь</button><button class="btn ghost" style="margin:10px 20px 0;width:calc(100% - 40px)" onclick="openHelp('test')">🧪 Тест парсера</button><button class="btn ghost" style="margin:10px 20px 0;width:calc(100% - 40px)" onclick="openHelp()">📲 Установка на экран «Домой»</button><button class="btn bad" style="margin:10px 20px 20px;width:calc(100% - 40px)" onclick="resetSeed()">Сбросить к демо-данным</button><div class="hint" style="margin-top:16px">WORKOUT NTC v32 · автономная PWA · данные только на этом устройстве${storageOK?"":" · ⚠️ хранилище недоступно"}</div>`;}
 function resetSeed(){if(confirm("Заменить все данные демонстрационными?")){db=seed();save();render();toast("Демо-данные восстановлены");}}
 function runParserTest(){const sample="📅 ПОНЕДЕЛЬНИК: Ноги + Пресс + Кардио\n🔄 РАЗМИНКА (10 минут)\nКардио-разминка: Ходьба на дорожке в гору или эллипс.\nПодходы/время: 1 подход, 7 минут.\nТехника: Спина прямая, взгляд вперёд.\nСуставная гимнастика: Плавные вращения тазом, коленями, голеностопами.\n💪 ОСНОВНЫЕ УПРАЖНЕНИЯ (40–45 минут)\nЖим ногами в тренажёре\nПодходы/повторения: 3 × 12–15.\nТехника: Стопы выше центра платформы.\n🧘 ЗАМИНКА (5–7 минут)\nЛёгкая статическая растяжка: Растяжка квадрицепса.\nПоза ребёнка.";const parsed=parseText(sample);let html='<div class="helpblock"><b>🎯 Распознанные тренировки ('+parsed.length+'):</b><br>';if(!parsed.length){html+='<div style="color:var(--bad)">✗ Ничего не распознано</div>';}else{parsed.forEach(w=>{html+=`<div style="margin:8px 0;padding:10px;background:var(--surface-3);border-radius:10px"><b style="color:var(--accent)">📅 ${esc(w.title)}</b> <span style="color:var(--txt-3);font-size:11px">(${w.exercises.length} упр.)</span><br>`;w.exercises.forEach(e=>{const icon=e.section==='warmup'?'🔥':e.section==='cooldown'?'🧘':'💪';const ul=getUnitLabel(e.unit);html+=`<div style="margin:4px 0 4px 12px;font-size:12px">${icon} <b>${esc(e.name)}</b> — ${e.sets}×${e.reps} ${ul}${e.desc?' · '+esc(e.desc):''}</div>`;});html+='</div>';});}html+='</div>';return html;}
 function openHelp(mode){const s=document.getElementById("sheet");let body="";if(mode==="test"){body=`<div class="cap">Диагностика</div><h1 class="big" style="font-size:24px;padding:0 0 16px">Тест <em>парсера</em></h1>${runParserTest()}`;}else if(mode==="export"){const json=JSON.stringify({workouts:db,weight:weightData,settings});body=`<div class="cap">Экспорт</div><h1 class="big" style="font-size:24px;padding:0 0 16px">Сохранить <em>данные</em></h1><div class="hint">Скопируйте JSON и сохраните в заметки/файл.</div><textarea id="expTa" readonly style="min-height:150px;margin:12px 0;font-family:ui-monospace,Menlo,monospace;font-size:11px">${esc(json)}</textarea><button class="btn ac" style="margin:12px 0" onclick="copyExport()">Скопировать JSON</button><button class="btn ghost" style="margin:8px 0" onclick="downloadExport()">Скачать .json</button>`;}else if(mode==="import"){body=`<div class="cap">Импорт</div><h1 class="big" style="font-size:24px;padding:0 0 16px">Восстановить <em>данные</em></h1><div class="hint">Вставьте JSON из экспорта.</div><textarea id="impTa" placeholder='{"workouts":[...],"weight":{...}}' style="min-height:150px;margin:12px 0;font-family:ui-monospace,Menlo,monospace;font-size:11px"></textarea><button class="btn ac" style="margin:12px 0" onclick="doImport()">Импортировать</button>`;}else{body=`<div class="cap">О приложении</div><h1 class="big" style="font-size:24px;padding:0 0 16px">WORKOUT <em>AI</em></h1><div class="helpblock"><b>Планируй · Тренируйся · Отслеживай</b><div style="margin-top:8px">WORKOUT — твой персональный фитнес-ассистент. Работает в паре с ИИ: опиши цель, получи готовый план тренировок, отслеживай прогресс и вес.</div></div><div class="helpblock"><b>🤝 Как работать с ИИ</b><div style="margin-top:8px">Скопируй пример ниже, подставь свои данные и отправь ИИ. Он вернёт готовый план — вставь его в приложение через кнопку <b>+</b> → <b>⚡ Распознать</b>.</div></div><div class="helpblock"><b>📋 Пример запроса для ИИ</b><div class="codebox" style="margin-top:8px">Составь план тренировок на 4 недели, 3 раза в неделю (Пн/Ср/Пт).
