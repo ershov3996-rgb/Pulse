@@ -319,7 +319,7 @@ if(window.caches){
   caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)));
 }
 
-const KEY="workoutNTC_v41";
+const KEY="workoutNTC_v42";
 let storageOK=true;
 try{localStorage.setItem("__t","1");localStorage.removeItem("__t");}catch(e){storageOK=false;}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -531,28 +531,21 @@ const EXERCISE_DB={
   shoulders:[{canonical:"Жим гантелей сидя",aliases:["жим гантелей сидя","жим сидя","shoulder press","жим на плечи","жим вверх"]},{canonical:"Армейский жим",aliases:["армейский жим","жим штанги стоя","overhead press","military press","жим стоя со штангой","жим штанги стоя"]},{canonical:"Махи гантелями в стороны",aliases:["махи","махи в стороны","разводка стоя","lateral raise","махи на среднюю дельту"]},{canonical:"Махи гантелями в наклоне",aliases:["махи в наклоне","махи на заднюю дельту","rear delt fly","разводка в наклоне"]}],
   biceps:[{canonical:"Подъем штанги на бицепс",aliases:["подъем на бицепс","штанга на бицепс","bicep curl","бицепс со штангой","подъем штанги","подъем штанги на бицепс стоя"]},{canonical:"Подъем гантелей на бицепс",aliases:["гантели на бицепс","подъем гантелей","dumbbell curl","бицепс с гантелями","молотки","hammer curl"]},{canonical:"Сгибания на скамье Скотта",aliases:["скамья скотта","скотта","preacher curl","бицепс на скамье скотта"]},{canonical:"Сгибания на нижнем блоке",aliases:["бицепс на блоке","сгибания на блоке","cable curl","бицепс нижний блок"]}],
   triceps:[{canonical:"Разгибания на верхнем блоке",aliases:["разгибания на блоке","трицепс на блоке","triceps pushdown","разгибание рук на блоке","блок на трицепс"]},{canonical:"Французский жим",aliases:["французский жим","француз","french press","разгибание рук лежа","трицепс лежа","французский жим лежа","французский жим со штангой","французский жим с ez"]},{canonical:"Отжимания на брусьях",aliases:["брусья","отжимания на брусьях","dips","отжим на брусьях"]},{canonical:"Разгибания рук с гантелью из-за головы",aliases:["разгибание из-за головы","гантель из-за головы","overhead extension","трицепс из-за головы"]}],
-  abs:[{canonical:"Планка",aliases:["планка","plank","стойка в планке","планка на предплечьях"]},{canonical:"Боковая планка",aliases:["боковая планка","side plank","планка на боку"]},{canonical:"Мертвый жук",aliases:["мертвый жук","dead bug","дед баг","жук","мёртвый жук"]},{canonical:"Вакуум",aliases:["вакуум","вакуум живота","stomach vacuum"]},{canonical:"Скручивания на блоке",aliases:["скручивания на блоке","молитва","cable crunch","кранч на блоке","скручивания","скручивания лежа","скручивания лежа на полу"]},{canonical:"Скручивания на фитболе",aliases:["скручивания на фитболе","скручивания на мяче"]},{canonical:"Птица-собака",aliases:["птица-собака","bird-dog","bird dog","птица собака"]},{canonical:"Русские скручивания",aliases:["русские скручивания","russian twist","скручивания с поворотом"]},{canonical:"Альпинист",aliases:["альпинист","alpinist","mountain climber","скалолаз"]},{canonical:"Подъем ног лежа",aliases:["подъем ног","подъем ног лежа","leg raise","обратные скручивания","book","книжка"]}],
+  abs:[{canonical:"Планка",aliases:["планка","plank","стойка в планке","планка на предплечьях"]},{canonical:"Боковая планка",aliases:["боковая планка","side plank","планка на боку"]},{canonical:"Мертвый жук",aliases:["мертвый жук","dead bug","дед баг","жук","мёртвый жук"]},{canonical:"Вакуум",aliases:["вакуум","вакуум живота","stomach vacuum"]},{canonical:"Скручивания лежа",aliases:["скручивания лежа","скручивания лежа на полу","скручивания","crunch","кранч"]},{canonical:"Скручивания на блоке",aliases:["скручивания на блоке","молитва","cable crunch","кранч на блоке"]},{canonical:"Скручивания на фитболе",aliases:["скручивания на фитболе","скручивания на мяче"]},{canonical:"Птица-собака",aliases:["птица-собака","bird-dog","bird dog","птица собака"]},{canonical:"Русские скручивания",aliases:["русские скручивания","russian twist","скручивания с поворотом"]},{canonical:"Альпинист",aliases:["альпинист","alpinist","mountain climber","скалолаз"]},{canonical:"Подъем ног лежа",aliases:["подъем ног","подъем ног лежа","leg raise","обратные скручивания","book","книжка"]}],
   cardio:[{canonical:"Велотренажер",aliases:["велотренажер","вело","велосипед","bike","cycling","велосипедный тренажер","велотренажёр"]},{canonical:"Эллипсоид",aliases:["эллипсоид","эллипс","эллиптический тренажер","elliptical","орбитрек","эллиптический тренажёр"]},{canonical:"Скандинавская ходьба",aliases:["скандинавская ходьба","скандинавская","nordic walking","ходьба с палками"]},{canonical:"Плавание",aliases:["плавание","бассейн","swimming","плыть"]},{canonical:"Ходьба в гору",aliases:["ходьба в гору","дорожка в гору","treadmill incline","ходьба на дорожке","ходьба"]},{canonical:"Гребной тренажер",aliases:["гребной тренажер","гребля","rowing","гребной тренажёр","безударные интервалы"]},{canonical:"Бег",aliases:["бег","бегать","running","пробежка","бег на дорожке","бег в среднем темпе"]},{canonical:"Скакалка",aliases:["скакалка","прыжки на скакалке","jump rope","скиппинг"]}],
-  flexibility:[{canonical:"Кошка-корова",aliases:["кошка","кошка корова","cat cow","cat-cow","кошка-корова"]},{canonical:"Поза ребенка",aliases:["поза ребенка","child pose","ребенок","поза ребёнка"]},{canonical:"Растяжка грудного отдела",aliases:["растяжка грудного","мобильность грудного","thoracic stretch","растяжка груди","растяжка грудных мышц"]},{canonical:"Суставная гимнастика",aliases:["суставная гимнастика","суставная","вращения","разминка суставов","суставная разминка"]},{canonical:"Динамическая растяжка",aliases:["динамическая растяжка","махи","махи ногами","махи руками","повороты корпуса"]},{canonical:"Растяжка квадрицепса",aliases:["растяжка квадрицепса","квадрицепс стоя","растяжка передней поверхности бедра","растяжка бедер","растяжка бедра"]},{canonical:"Растяжка бицепса бедра",aliases:["растяжка бицепса бедра","бицепс бедра сидя","растяжка задней поверхности","растяжка задней поверхности бедра","складка","наклон к ногам"]},{canonical:"Диафрагмальное дыхание",aliases:["диафрагмальное дыхание","дыхание","восстановление нервной системы"]},{canonical:"МФР",aliases:["мфр","массажный ролик","ролик","миофасциальный релиз"]},{canonical:"Растяжка широчайших",aliases:["растяжка широчайших","растяжка широчайших мышц","вис на турнике","декомпрессия"]},{canonical:"Лёгкая растяжка",aliases:["лёгкая растяжка","лёгкая статическая растяжка","статическая растяжка","бабочка","поза бабочки"]}],
+  flexibility:[{canonical:"Кошка-корова",aliases:["кошка","кошка корова","cat cow","cat-cow","кошка-корова"]},{canonical:"Поза ребенка",aliases:["поза ребенка","child pose","ребенок","поза ребёнка"]},{canonical:"Растяжка грудного отдела",aliases:["растяжка грудного","мобильность грудного","thoracic stretch","растяжка груди","растяжка грудных мышц"]},{canonical:"Суставная гимнастика",aliases:["суставная гимнастика","суставная","вращения","разминка суставов","суставная разминка"]},{canonical:"Динамическая растяжка",aliases:["динамическая растяжка","махи","махи ногами","махи руками","повороты корпуса"]},{canonical:"Растяжка квадрицепса",aliases:["растяжка квадрицепса","квадрицепс стоя","растяжка передней поверхности бедра","растяжка бедер","растяжка бедра"]},{canonical:"Растяжка бицепса бедра",aliases:["растяжка бицепса бедра","бицепс бедра сидя","растяжка задней поверхности","растяжка задней поверхности бедра","складка","наклон к ногам"]},{canonical:"Диафрагмальное дыхание",aliases:["диафрагмальное дыхание","дыхание","восстановление нервной системы"]},{canonical:"МФР",aliases:["мфр","массажный ролик","ролик","миофасциальный релиз"]},{canonical:"Растяжка широчайших",aliases:["растяжка широчайших","растяжка широчайших мышц","вис на турнике","декомпрессия"]},{canonical:"Растяжка бабочка",aliases:["бабочка","поза бабочки","butterfly","растяжка внутренней поверхности бедра"]},{canonical:"Лёгкая растяжка",aliases:["лёгкая растяжка","лёгкая статическая растяжка","статическая растяжка"]}],
   forbidden:[]
 };
 
 function normalizeExercise(rawName){if(!rawName)return null;const clean=rawName.toLowerCase().replace(/\s+/g,' ').trim();let bestMatch=null,bestLen=0;for(const group of Object.keys(EXERCISE_DB)){for(const ex of EXERCISE_DB[group]){for(const alias of ex.aliases){const aliasLower=alias.toLowerCase();if(clean===aliasLower||clean.includes(aliasLower)){if(aliasLower.length>bestLen){bestLen=aliasLower.length;bestMatch={canonical:ex.canonical,group:group,forbidden:group==='forbidden'};}}}}}return bestMatch;}
-function isBadName(n){const low=n.toLowerCase();if(/^(подходы|повторения|повторений|техника|отдых|цель|схема|пресс|кардио-разминка|кардио-блок|разминка|заминка|время|как делать|важно|вес|объем|объём)$/.test(low))return true;if(low.includes('подходы/повторения')||low.includes('подходы/время')||low.includes('основные упражнения')||low.includes('разминка')||low.includes('заминка')||low.includes('пресc')||low.includes('пресс'))return true;return false;}
-function cleanName(n){n=n.trim();const normalized=normalizeExercise(n);if(normalized)return{name:normalized.canonical,forbidden:normalized.forbidden,group:normalized.group};var tails=[' (бицепс бедра)',' (квадрицепс)',' (или в тренажёре)',' (или от скамьи, если тяжело)',' (Dead Bug)',' (Bird-Dog)',' с гантелью у груди',' с гантелью на бёдрах',' на каждую сторону',' на каждую руку',' широким хватом',' с канатной рукоятью',' в наклоне с опорой на скамью',' на горизонтальной скамье',' лёжа на горизонтальной скамье',' в тренажёре лёжа',' в тренажёре сидя',' на предплечьях',' на фитболе',' стоя или на четвереньках',' без раскачки и отклонения корпуса назад',' Лопатки сводятся, корпус неподвижен, без рывков',' Безопаснее штанги, так как не требует прогиба в пояснице',' Опора полностью снимает осевую нагрузку с поясницы',' Гантель держим перед собой, спина прямая, безопасная альтернатива приседаниям со штангой',' мяч поддерживает естественный изгиб поясницы, амплитуда короткая',' укрепляет поперечную мышцу живота, поддерживающую внутренние органы и поясницу',' строго следите, чтобы поясница не провисала; если провисает – сократите время',' идеальное упражнение для стабилизации глубоких мышц позвоночника',' важно: стопы ставить выше центра платформы, таз от спинки не отрывать!',' безопасно для поясницы, отлично включает ягодицы',' бег исключён из-за ударной нагрузки на диски',' поясница строго прижата к полу',' спина прямая, приседаем до параллели бёдер с полом',' таз отводим назад, гантели скользят вдоль ног',' стопы на ширине плеч, колени не блокируем в верхней точке',' с паузой в верхней точке',' подъём за счёт пресса',' движение контролируемое, без рывков',' тело в одну линию, не провисаем в пояснице',' на каждую сторону, поясница прижата к полу',' спина прижата к спинке, локти не «запираем» в верхней точке',' тянем локтями вниз, грудь чуть подаём вперёд',' спина с опорой на спинку, гантели не опускаем ниже уровня ушей',' тянем гантель к поясу, сводим лопатку',' с большой амплитудой',' локоть тянется к противоположному колену',' таз не опускаем',' корпус неподвижен, работаем только руками',' гантель у груди, глубокий присед, спина прямая',' безопасная альтернатива брусьям',' корпус неподвижен, тянем к поясу, сводим лопатки',' ноги на полу, опускаемся до угла 90 градусов в локтях',' без отдыха между упражнениями',' пресс и ягодицы напряжены',' повороты корпуса за счёт косых мышц живота',' темп средний, поясница не провисает',' (очень аккуратно)',' (облегчённый вариант)',' (держаась за опору)',' (или от скамьи)'];for(var i=0;i<tails.length;i++){var idx=n.toLowerCase().indexOf(tails[i].toLowerCase());if(idx>=0){n=n.substring(0,idx).trim();break;}}n=n.replace(/\s*\([^)]*\)\s*$/,'').trim();n=n.replace(/^[«""]+|[»""]+$/g,'');if(n.length>0)n=n.charAt(0).toUpperCase()+n.slice(1);const normalized2=normalizeExercise(n);if(normalized2)return{name:normalized2.canonical,forbidden:normalized2.forbidden,group:normalized2.group};return{name:n,forbidden:false,group:null};}
+function isBadName(n){const low=n.toLowerCase();if(/^(подходы|повторения|повторений|техника|отдых|цель|схема|пресс|кардио-разминка|кардио-блок|разминка|заминка|время|как делать|важно|вес|объем|объём)$/.test(low))return true;if(low.includes('подходы/повторения')||low.includes('подходы/время')||low.includes('основные упражнения')||low.includes('разминка')||low.includes('заминка')||low.includes('пресс'))return true;return false;}
+function cleanName(n){n=n.trim();const normalized=normalizeExercise(n);if(normalized)return{name:normalized.canonical,forbidden:normalized.forbidden,group:normalized.group};var tails=[' (бицепс бедра)',' (квадрицепс)',' (или в тренажёре)',' (или от скамьи, если тяжело)',' (Dead Bug)',' (Bird-Dog)',' с гантелью у груди',' с гантелью на бёдрах',' на каждую сторону',' на каждую руку',' широким хватом',' с канатной рукоятью',' в наклоне с опорой на скамью',' на горизонтальной скамье',' лёжа на горизонтальной скамье',' в тренажёре лёжа',' в тренажёре сидя',' на предплечьях',' на фитболе',' стоя или на четвереньках',' без раскачки и отклонения корпуса назад',' Лопатки сводятся, корпус неподвижен, без рывков',' Безопаснее штанги, так как не требует прогиба в пояснице',' Опора полностью снимает осевую нагрузку с поясницы',' Гантель держим перед собой, спина прямая, безопасная альтернатива приседаниям со штангой',' мяч поддерживает естественный изгиб поясницы, амплитуда короткая',' укрепляет поперечную мышцу живота, поддерживающую внутренние органы и поясницу',' строго следите, чтобы поясница не провисала; если провисает – сократите время',' идеальное упражнение для стабилизации глубоких мышц позвоночника',' важно: стопы ставить выше центра платформы, таз от спинки не отрывать!',' безопасно для поясницы, отлично включает ягодицы',' бег исключён из-за ударной нагрузки на диски',' поясница строго прижата к полу',' спина прямая, приседаем до параллели бёдер с полом',' таз отводим назад, гантели скользят вдоль ног',' стопы на ширине плеч, колени не блокируем в верхней точке',' с паузой в верхней точке',' подъём за счёт пресса',' движение контролируемое, без рывков',' тело в одну линию, не провисаем в пояснице',' на каждую сторону, поясница прижата к полу',' спина прижата к спинке, локти не «запираем» в верхней точке',' тянем локтями вниз, грудь чуть подаём вперёд',' спина с опорой на спинку, гантели не опускаем ниже уровня ушей',' тянем гантель к поясу, сводим лопатку',' с большой амплитудой',' локоть тянется к противоположному колену',' таз не опускаем',' корпус неподвижен, работаем только руками',' гантель у груди, глубокий присед, спина прямая',' безопасная альтернатива брусьям',' корпус неподвижен, тянем к поясу, сводим лопатки',' ноги на полу, опускаемся до угла 90 градусов в локтях',' без отдыха между упражнениями',' пресс и ягодицы напряжены',' повороты корпуса за счёт косых мышц живота',' темп средний, поясница не провисает',' (очень аккуратно)',' (облегчённый вариант)',' (держаась за опору)',' (или от скамьи)',' (одновременное сгибание туловища и ног)',' (chest press)',' (30–45 градусов)',' (широкий или средний прямой хват)',' (включая гриф)',' (или ez-грифом)'];for(var i=0;i<tails.length;i++){var idx=n.toLowerCase().indexOf(tails[i].toLowerCase());if(idx>=0){n=n.substring(0,idx).trim();break;}}n=n.replace(/\s*\([^)]*\)\s*$/,'').trim();n=n.replace(/^[«""]+|[»""]+$/g,'');if(n.length>0)n=n.charAt(0).toUpperCase()+n.slice(1);const normalized2=normalizeExercise(n);if(normalized2)return{name:normalized2.canonical,forbidden:normalized2.forbidden,group:normalized2.group};return{name:n,forbidden:false,group:null};}
 function parseNumberRange(str){var m=String(str).match(/(\d+)/);return m?parseInt(m[1]):0;}
 
-// ===== НОВЫЙ ПАРСЕР ОБЪЁМА =====
 function parseVolume(content){
-  // content = "3 × 10. Отдых 90–120 сек." или "3 × 45 сек. Отдых 45 сек." или "3 × 10 на каждую ногу. Отдых 60–90 сек."
   let sets=3, reps=10, unit='reps', rest=null;
-  
-  // Отдых
   const restMatch = content.match(/отдых\s*(\d+)\s*[–-]?\s*(\d*)\s*сек/i);
   if(restMatch) rest = parseInt(restMatch[2]||restMatch[1]);
-  
-  // Подходы × повторения
-  // Ищем паттерн: число × число [сек|мин]
   const volMatch = content.match(/(\d+)\s*[×xх]\s*(\d+)\s*(сек|мин|секунд|сек\.|мин\.|секунд)?/i);
   if(volMatch){
     sets = parseInt(volMatch[1]);
@@ -562,11 +555,9 @@ function parseVolume(content){
     else if(/мин/.test(unitWord)) unit='min';
     else unit='reps';
   }
-  
   return {sets, reps, unit, rest};
 }
 
-// Парсим "Вес: Начните с 40–50 кг." → извлекаем число
 function parseWeight(content){
   const m = content.match(/(\d+)\s*[–-]?\s*(\d*)\s*кг/i);
   if(m) return parseInt(m[2]||m[1]);
@@ -574,12 +565,11 @@ function parseWeight(content){
   return null;
 }
 
-// Парсим время в тексте заминки: "(30–40 сек)", "по 30–40 секунд", "2–3 подхода по 30–40 секунд"
 function parseCooldownTime(content){
   let sets=1, reps=40, unit='sec';
   const setMatch = content.match(/(\d+)\s*[–-]?\s*(\d*)\s*подход/i);
   if(setMatch) sets = parseInt(setMatch[2]||setMatch[1]);
-  const timeMatch = content.match(/(\d+)\s*[–-]?\s*(\d*)\s*(сек|мин)/i);
+  const timeMatch = content.match(/(\d+)\s*[–-]?\s*(\d*)\s*(сек|мин|секунд|сек\.|мин\.|секунд)?/i);
   if(timeMatch){
     reps = parseInt(timeMatch[2]||timeMatch[1]);
     unit = /мин/i.test(timeMatch[3]) ? 'min' : 'sec';
@@ -597,7 +587,6 @@ function extractTechDesc(line){
   return content;
 }
 
-// ===== ПЕРЕПИСАННЫЙ ПАРСЕР ТЕКСТА =====
 function parseText(text){
   var workouts=[];
   var forbiddenList=[];
@@ -628,7 +617,6 @@ function parseText(text){
       var cleaned=cleanName(pendingName);
       if(cleaned.forbidden){forbiddenList.push(cleaned.name);}
       else if(cleaned.name.length>2&&cleaned.name.length<80&&!isBadName(cleaned.name)){
-        // Строим desc: техника + вес + отдых
         var finalDesc = pendingDesc;
         if(pendingWeight!==null && pendingWeight>0){
           finalDesc = ('Вес: '+pendingWeight+' кг. '+(finalDesc||'')).trim();
@@ -648,7 +636,6 @@ function parseText(text){
       if(!line)continue;
       if(/^📅/.test(line))continue;
       
-      // Маркеры секций
       if(/🔄\s*РАЗМИНК/i.test(line)){currentSection='warmup';continue;}
       if(/🏋️\s*ОСНОВН/i.test(line)){currentSection='main';continue;}
       if(/💪\s*ОСНОВН/i.test(line)){currentSection='main';continue;}
@@ -657,7 +644,6 @@ function parseText(text){
       
       if(/^(Цель|Схема|⚠️|⏱|📈|Если какое|Никаких|Контроль|Дыхание|Критически)/i.test(line))continue;
       
-      // Техника
       if(/^Техника\s*:/i.test(line)||/^Как делать\s*:/i.test(line)){
         if(pendingName){
           var techDesc=extractTechDesc(line);
@@ -669,7 +655,6 @@ function parseText(text){
         continue;
       }
       
-      // Вес
       if(/^Вес\s*:/i.test(line)){
         if(pendingName){
           var wContent=line.replace(/^Вес\s*:\s*/i,'').trim();
@@ -679,7 +664,7 @@ function parseText(text){
         continue;
       }
       
-      // Объем / Подходы
+      // ИСПРАВЛЕНО: добавлены скобки вокруг группы
       if(/^(Объем|Объём|Подходы[/\/]?(повторения|время))\s*:/i.test(line)&&pendingName){
         var prContent=line.replace(/^(Объем|Объём|Подходы[/\/]?(повторения|время))\s*:\s*/i,'').trim();
         var vol=parseVolume(prContent);
@@ -688,7 +673,6 @@ function parseText(text){
         continue;
       }
       
-      // Время (для кардио/разминки)
       if(/^Время\s*:/i.test(line)&&pendingName){
         var timeContent=line.replace(/^Время\s*:\s*/i,'').trim();
         var timeMatch=timeContent.match(/(\d+)\s*[–-]?\s*(\d*)\s*(секунд?|сек|минут?|мин)/i);
@@ -701,7 +685,6 @@ function parseText(text){
         continue;
       }
       
-      // Нумерованные упражнения
       var exerciseMatch=line.match(/^\d+\.\s*(.+)$/);
       if(exerciseMatch){
         savePending();
@@ -713,13 +696,12 @@ function parseText(text){
         continue;
       }
       
-      // Строки с двоеточием — потенциальное название упражнения
       var isCooldownOrWarmup=currentSection==='cooldown'||currentSection==='warmup';
       var maxLen=isCooldownOrWarmup?400:120;
       
       if(line.length<maxLen && !/^Подходы/i.test(line) && !/^Отдых/i.test(line) && !/^Цель/i.test(line) && !/^Время/i.test(line) && !/^Вес/i.test(line) && !/^Объем/i.test(line) && !/^Объём/i.test(line) && !/^Техника/i.test(line) && !/🔄|🏋️|💪|🎯|🧘|📅/.test(line)){
         var hasColon=line.indexOf(':');
-        var categoryPrefixes=['Кардио','Пресс','Разминка','Заминка','Бег','Ходьба','Вело','Эллипс','Гребля'];
+        var categoryPrefixes=['Кардио','Пресс','Разминка','Заминка','Бег','Ходьба','Вело','Эллипс','Гребля','Суставная'];
         var isCategoryLine=false;
         for(var ci=0;ci<categoryPrefixes.length;ci++){
           if(line.toLowerCase().indexOf(categoryPrefixes[ci].toLowerCase()+':')===0){
@@ -729,11 +711,9 @@ function parseText(text){
         }
         var exerciseName, extraDesc='';
         if(isCategoryLine && hasColon>0){
-          // Категория: Название — берём правую часть как название
           exerciseName=line.substring(hasColon+1).trim();
           exerciseName=exerciseName.replace(/^[«""]+|[»""]+$/g,'').trim();
         } else if(hasColon>0){
-          // Название: Описание — берём левую как название, правую как описание
           exerciseName=line.substring(0,hasColon).trim();
           extraDesc=line.substring(hasColon+1).trim();
         } else {
@@ -741,14 +721,12 @@ function parseText(text){
         }
         
         if(exerciseName.length>0 && exerciseName.length<80){
-          // Проверяем что это не продолжение описания предыдущего упражнения
           var prevLine=i>0?lines[i-1].trim():'';
           var prevIsParam=/^(Вес|Объем|Объём|Техника|Время|Отдых|Подходы)\s*:/i.test(prevLine);
           var prevIsExerciseName=prevLine.length>0 && prevLine.length<maxLen && !/^Подходы/i.test(prevLine) && !/^Отдых/i.test(prevLine) && !/^Цель/i.test(prevLine) && !/^Время/i.test(prevLine) && !/^Вес/i.test(prevLine) && !/^Объем/i.test(prevLine) && !/^Объём/i.test(prevLine) && !/^Техника/i.test(prevLine) && !/🔄|🏋️|💪|🎯|🧘|📅/.test(prevLine) && !/^\d+\./.test(prevLine);
           
           var shouldStartNew = !prevLine || /🔄|🏋️|💪|🎯|🧘|📅/.test(prevLine) || /^\d+\./.test(prevLine) || prevIsParam || (prevIsExerciseName && !prevIsParam);
           
-          // В заминке/разминке каждое предложение с двоеточием — новое упражнение
           if(isCooldownOrWarmup && hasColon>0) shouldStartNew = true;
           
           if(shouldStartNew){
@@ -757,7 +735,6 @@ function parseText(text){
             pendingSection=currentSection;
             if(extraDesc){
               pendingDesc=extraDesc;
-              // Пытаемся извлечь время из описания
               if(isCooldownOrWarmup){
                 var cdTime=parseCooldownTime(extraDesc);
                 pendingSets=cdTime.sets;pendingReps=cdTime.reps;pendingUnit=cdTime.unit;
@@ -770,7 +747,6 @@ function parseText(text){
               }
             }
           } else if(pendingName && extraDesc){
-            // Добавляем к описанию текущего упражнения
             pendingDesc = (pendingDesc?pendingDesc+' ':'') + extraDesc;
           }
         }
@@ -929,7 +905,7 @@ function deleteWeight(date){if(!confirm(`Удалить ${fmt(date)}?`))return;d
 function checkWeightReminder(){if(new Date().getDay()!==0)return;if(!db.length)return;if(weightData[todayISO()]!==undefined)return;setTimeout(()=>{toast("⚖️ Воскресенье!",{label:"Записать",fn:()=>{setTab('weight');setTimeout(addWeight,300);}});},1500);}
 
 let progressData={selectedIds:[],weeks:4,rules:''};
-function Progress(){const selectedCount=progressData.selectedIds.length;const allSelected=selectedCount===db.length && db.length>0;const workoutChecks=db.length?db.map(w=>{const isSelected=progressData.selectedIds.includes(w.id);return `<div class="workout-check ${isSelected?'selected':''}" onclick="toggleProgressWorkout('${w.id}')"><div class="check-box">${isSelected?'✓':''}</div><div class="info"><div class="name">${esc(w.title)}</div><div class="meta">${fmt(w.date)} · ${w.exercises.length} упр. · 🔥${workoutCalories(w)}</div></div></div>`;}).join(''):`<div class="empty"><div class="ic">📋</div><div class="t">Нет тренировок</div></div>`;return `<div class="cap">Планирование</div><h1 class="big">Прогрессия</h1><div class="hero rev"><div class="tag">Авто</div><div class="t" style="font-size:20px">Расчет</div><div class="s">Выберите тренировки и опишите правила.</div></div><h2 class="section">Тренировки</h2><div style="display:flex;gap:6px;padding:0 16px;margin-bottom:10px"><button class="btn ghost sm" onclick="selectAllProgress()" style="flex:1">${allSelected?'Снять':'Все'}</button><span style="color:var(--txt-2);font-size:10px;font-weight:800;display:flex;align-items:center;text-transform:uppercase">${selectedCount}</span></div>${workoutChecks}<label class="lbl" style="margin:14px 16px 5px">Недель</label><input type="number" value="${progressData.weeks}" min="1" max="12" onchange="progressData.weeks=parseInt(this.value)||4" style="margin:0 16px"><label class="lbl" style="margin:14px 16px 5px">Правила</label><textarea placeholder="Неделя 1 — база: 3 подхода по 10-15&#10;Неделя 2 — добавляем 1 подход&#10;Неделя 3 — +5-10% к весам&#10;Неделя 4 — дроп-сеты, суперсеты" oninput="progressData.rules=this.value" style="margin:0 16px">${esc(progressData.rules)}</textarea><div class="hint" style="margin:6px 16px 0">«добавляем N подходов», «+N повторений», «+N% к весам»</div><button class="btn ghost" style="margin:16px 16px 0" onclick="previewProgress()">👁️ Просмотр</button><div id="progressPreview"></div><button class="btn ac lg" style="margin:10px 16px 16px" onclick="generateProgress()">📈 Создать</button>`;}
+function Progress(){const selectedCount=progressData.selectedIds.length;const allSelected=selectedCount===db.length && db.length>0;const workoutChecks=db.length?db.map(w=>{const isSelected=progressData.selectedIds.includes(w.id);return `<div class="workout-check ${isSelected?'selected':''}" onclick="toggleProgressWorkout('${w.id}')"><div class="check-box">${isSelected?'✓':''}</div><div class="info"><div class="name">${esc(w.title)}</div><div class="meta">${fmt(w.date)} · ${w.exercises.length} упр. · 🔥${workoutCalories(w)}</div></div></div>`;}).join(''):`<div class="empty"><div class="ic">📋</div><div class="t">Нет тренировок</div></div>`;return `<div class="cap">Планирование</div><h1 class="big">Прогрессия</h1><div class="hero rev"><div class="tag">Авто</div><div class="t" style="font-size:20px">Расчет</div><div class="s">Выберите тренировки и опишите правила.</div></div><h2 class="section">Тренировки</h2><div style="display:flex;gap:6px;padding:0 16px;margin-bottom:10px"><button class="btn ghost sm" onclick="selectAllProgress()" style="flex:1">${allSelected?'Снять':'Все'}</button><span style="color:var(--txt-2);font-size:10px;font-weight:800;display:flex;align-items:center;text-transform:uppercase">${selectedCount}</span></div>${workoutChecks}<label class="lbl" style="margin:14px 16px 5px">Недель</label><input type="number" value="${progressData.weeks}" min="1" max="12" onchange="progressData.weeks=parseInt(this.value)||4" style="margin:0 16px"><label class="lbl" style="margin:14px 16px 5px">Правила</label><textarea placeholder="Неделя 1 — база: 3×10-15&#10;Неделя 2 — добавляем 1 подход&#10;Неделя 3 — +5-10% к весам&#10;Неделя 4 — дроп-сеты, суперсеты" oninput="progressData.rules=this.value" style="margin:0 16px">${esc(progressData.rules)}</textarea><div class="hint" style="margin:6px 16px 0">«добавляем N подходов», «+N повторений», «+N% к весам»</div><button class="btn ghost" style="margin:16px 16px 0" onclick="previewProgress()">👁️ Просмотр</button><div id="progressPreview"></div><button class="btn ac lg" style="margin:10px 16px 16px" onclick="generateProgress()">📈 Создать</button>`;}
 function toggleProgressWorkout(id){const idx=progressData.selectedIds.indexOf(id);if(idx>=0){progressData.selectedIds.splice(idx,1);}else{progressData.selectedIds.push(id);}render();}
 function selectAllProgress(){if(progressData.selectedIds.length===db.length){progressData.selectedIds=[];}else{progressData.selectedIds=db.map(w=>w.id);}render();}
 function parseProgressRules(text,weeks){const lines=text.split('\n');const weekRules=[];for(let i=0;i<lines.length;i++){const line=lines[i].trim();const weekMatch=line.match(/^неделя\s+(\d+)/i);if(weekMatch){const weekNum=parseInt(weekMatch[1]);if(weekNum>=1 && weekNum<=weeks){const desc=line.replace(/^неделя\s+\d+\s*[-—:]\s*/i,'').trim();weekRules[weekNum-1]={week:weekNum,desc,changes:[]};const setMatch=desc.match(/добавляем\s+(\d+)\s+подход/i);if(setMatch)weekRules[weekNum-1].changes.push({type:'add_sets',value:parseInt(setMatch[1])});const repMatch=desc.match(/\+(\d+)\s+повторений?/i);if(repMatch)weekRules[weekNum-1].changes.push({type:'add_reps',value:parseInt(repMatch[1])});const weightMatch=desc.match(/\+(\d+)-?(\d+)?%\s*к\s+вес/i);if(weightMatch)weekRules[weekNum-1].changes.push({type:'add_weight_pct',value:parseInt(weightMatch[1])});if(/суперсет/i.test(desc))weekRules[weekNum-1].changes.push({type:'superset'});if(/дроп-сет/i.test(desc))weekRules[weekNum-1].changes.push({type:'dropset'});if(/кругов/i.test(desc))weekRules[weekNum-1].changes.push({type:'circuit'});}}}return weekRules;}
@@ -942,9 +918,9 @@ async function shareToCalendar(){const workouts = filtered();if(!workouts.length
 
 const ACC={cyan:["#7DD3C0","#A8E6D8"],orange:["#F4845F","#F7A07E"],lime:["#D4FF3F","#E8FF8A"],lavender:["#B8A9E8","#CDB4DB"],peach:["#FFB5A7","#FFCBA4"],sky:["#87CEEB","#A8D8EA"],rose:["#F4ACB7","#FFB6C1"],mint:["#A7D7C5","#B8E0D2"]};
 function setAccent(k){settings.accent=k;const[a,b]=ACC[k];document.documentElement.style.setProperty("--accent",a);document.documentElement.style.setProperty("--accent-2",b);save();render();buzz(8);}
-function More(){const restOpts=[0,30,45,60,90,120,180];const accentNames={cyan:'Мята',orange:'Персик',lime:'Лайм',lavender:'Лаванда',peach:'Персик',sky:'Небо',rose:'Роза',mint:'Мята'};return `<div class="cap">Настройки</div><h1 class="big">Ещё</h1><div class="setrow rev"><div><div class="l">Звук</div><div class="s">Сигналы</div></div><button class="switch ${settings.sound?"on":""}" onclick="toggleSound()"></button></div><div class="setrow rev" style="--i:1"><div><div class="l">Вибрация</div><div class="s">Отклик</div></div><button class="switch ${settings.haptics?"on":""}" onclick="settings.haptics=!settings.haptics;save();render()"></button></div><div class="setrow rev" style="--i:2"><div><div class="l">Отдых</div><div class="s">Таймер</div></div><select onchange="settings.rest=+this.value;save();toast(this.value+' с')">${restOpts.map(o=>`<option value="${o}" ${settings.rest===o?"selected":""}>${o===0?"Выкл":o+" с"}</option>`).join("")}</select></div><div class="setrow rev" style="--i:3"><div style="flex:1"><div class="l">Акцент</div><div class="s">Цвет</div></div><div class="accents">${Object.entries(ACC).map(([k,[a]])=>`<button class="acc ${settings.accent===k?"on":""}" style="background:${a}" title="${accentNames[k]||k}" onclick="setAccent('${k}')"></button>`).join("")}</div></div><h2 class="section">Данные</h2><div class="grid2 rev" style="--i:4;padding:0 16px"><button class="btn ghost" onclick="openHelp('export')">⬆ Экспорт</button><button class="btn ghost" onclick="openHelp('import')">⬇ Импорт</button></div><button class="btn ac" style="margin:8px 16px 0" onclick="shareToCalendar()">📅 Календарь</button><button class="btn ghost" style="margin:8px 16px 0" onclick="openHelp('test')">🧪 Тест</button><button class="btn ghost" style="margin:8px 16px 0" onclick="openHelp()">📲 Установка</button><button class="btn bad" style="margin:8px 16px 16px" onclick="resetSeed()">Сброс</button><div class="hint" style="margin:12px 16px 0">WORKOUT v41 · новый парсер · калории${storageOK?"":" · ⚠️ хранилище"}</div>`;}
+function More(){const restOpts=[0,30,45,60,90,120,180];const accentNames={cyan:'Мята',orange:'Персик',lime:'Лайм',lavender:'Лаванда',peach:'Персик',sky:'Небо',rose:'Роза',mint:'Мята'};return `<div class="cap">Настройки</div><h1 class="big">Ещё</h1><div class="setrow rev"><div><div class="l">Звук</div><div class="s">Сигналы</div></div><button class="switch ${settings.sound?"on":""}" onclick="toggleSound()"></button></div><div class="setrow rev" style="--i:1"><div><div class="l">Вибрация</div><div class="s">Отклик</div></div><button class="switch ${settings.haptics?"on":""}" onclick="settings.haptics=!settings.haptics;save();render()"></button></div><div class="setrow rev" style="--i:2"><div><div class="l">Отдых</div><div class="s">Таймер</div></div><select onchange="settings.rest=+this.value;save();toast(this.value+' с')">${restOpts.map(o=>`<option value="${o}" ${settings.rest===o?"selected":""}>${o===0?"Выкл":o+" с"}</option>`).join("")}</select></div><div class="setrow rev" style="--i:3"><div style="flex:1"><div class="l">Акцент</div><div class="s">Цвет</div></div><div class="accents">${Object.entries(ACC).map(([k,[a]])=>`<button class="acc ${settings.accent===k?"on":""}" style="background:${a}" title="${accentNames[k]||k}" onclick="setAccent('${k}')"></button>`).join("")}</div></div><h2 class="section">Данные</h2><div class="grid2 rev" style="--i:4;padding:0 16px"><button class="btn ghost" onclick="openHelp('export')">⬆ Экспорт</button><button class="btn ghost" onclick="openHelp('import')">⬇ Импорт</button></div><button class="btn ac" style="margin:8px 16px 0" onclick="shareToCalendar()">📅 Календарь</button><button class="btn ghost" style="margin:8px 16px 0" onclick="openHelp('test')">🧪 Тест</button><button class="btn ghost" style="margin:8px 16px 0" onclick="openHelp()">📲 Установка</button><button class="btn bad" style="margin:8px 16px 16px" onclick="resetSeed()">Сброс</button><div class="hint" style="margin:12px 16px 0">WORKOUT v42 · исправлен парсер${storageOK?"":" · ⚠️ хранилище"}</div>`;}
 function resetSeed(){if(confirm("Сбросить?")){db=seed();save();render();toast("Сброшено");}}
-function runParserTest(){const sample="📅 ПОНЕДЕЛЬНИК: Ноги\n🔄 РАЗМИНКА (7–10 минут)\nКардио: Бег на дорожке в среднем темпе.\nВремя: 5–7 минут.\n🏋️ ОСНОВНЫЕ УПРАЖНЕНИЯ\nПриседания со штангой на спине\nВес: Начните с 40–50 кг.\nОбъем: 3 × 10. Отдых 90–120 сек.\nТехника: Гриф на трапециях.\n🎯 ПРЕСС\nПланка на предплечьях\nОбъем: 3 × 45 сек. Отдых 45 сек.\nТехника: Тело — прямая линия.\n🧘 ЗАМИНКА (7–10 минут)\nСкладка: Сидя на полу, тянитесь к стопам (30–40 сек).";const parsed=parseText(sample);let html='<div class="helpblock"><b>🎯 Распознано ('+parsed.length+'):</b><br>';if(!parsed.length){html+='<div style="color:var(--bad)">✗</div>';}else{parsed.forEach(w=>{const cal=workoutCalories(w);html+=`<div style="margin:6px 0;padding:8px;background:var(--surface-3);border-radius:8px"><b style="color:var(--accent)">📅 ${esc(w.title)}</b> <span style="color:var(--txt-3);font-size:10px">(${w.exercises.length} · 🔥${cal})</span><br>`;w.exercises.forEach(e=>{const icon=e.section==='warmup'?'🔥':e.section==='cooldown'?'🧘':e.section==='abs'?'🎯':'💪';const ul=getUnitLabel(e.unit);const calE=calcCalories({...e,done:e.sets});html+=`<div style="margin:3px 0 3px 10px;font-size:11px">${icon} <b>${esc(e.name)}</b> ${e.sets}×${e.reps} ${ul}${calE>0?' 🔥'+calE:''}${e.desc?' · '+esc(e.desc.substring(0,40))+'...':''}</div>`;});html+='</div>';});}html+='</div>';return html;}
+function runParserTest(){const sample="📅 ПОНЕДЕЛЬНИК: Ноги\n🔄 РАЗМИНКА (7–10 минут)\nКардио: Бег на дорожке.\nВремя: 5–7 минут.\n🏋️ ОСНОВНЫЕ УПРАЖНЕНИЯ\nПриседания со штангой\nВес: 40–50 кг.\nОбъем: 3 × 10. Отдых 90 сек.\nТехника: Гриф на трапециях.\n🎯 ПРЕСС\nПланка на предплечьях\nОбъем: 3 × 45 сек. Отдых 45 сек.\nТехника: Тело — прямая линия.\n🧘 ЗАМИНКА (7–10 минут)\nСкладка: Сидя на полу (30–40 сек).\nРастяжка бедер: Выпад + бабочка (по 30–40 сек).\nВис на турнике: 2–3 подхода по 30–40 секунд.";const parsed=parseText(sample);let html='<div class="helpblock"><b>🎯 Распознано ('+parsed.length+'):</b><br>';if(!parsed.length){html+='<div style="color:var(--bad)">✗</div>';}else{parsed.forEach(w=>{const cal=workoutCalories(w);html+=`<div style="margin:6px 0;padding:8px;background:var(--surface-3);border-radius:8px"><b style="color:var(--accent)">📅 ${esc(w.title)}</b> <span style="color:var(--txt-3);font-size:10px">(${w.exercises.length} · 🔥${cal})</span><br>`;w.exercises.forEach(e=>{const icon=e.section==='warmup'?'🔥':e.section==='cooldown'?'🧘':e.section==='abs'?'🎯':'💪';const ul=getUnitLabel(e.unit);const calE=calcCalories({...e,done:e.sets});html+=`<div style="margin:3px 0 3px 10px;font-size:11px">${icon} <b>${esc(e.name)}</b> ${e.sets}×${e.reps} ${ul}${calE>0?' 🔥'+calE:''}${e.desc?' · '+esc(e.desc.substring(0,40))+'...':''}</div>`;});html+='</div>';});}html+='</div>';return html;}
 function openHelp(mode){const s=document.getElementById("sheet");let body="";if(mode==="test"){body=`<div class="cap">Диагностика</div><h1 class="big" style="font-size:20px;padding:0 0 12px">Тест парсера</h1>${runParserTest()}`;}else if(mode==="export"){const json=JSON.stringify({workouts:db,weight:weightData,settings});body=`<div class="cap">Экспорт</div><h1 class="big" style="font-size:20px;padding:0 0 12px">Данные</h1><div class="hint">Скопируйте JSON.</div><textarea id="expTa" readonly style="min-height:120px;margin:10px 0;font-family:ui-monospace,Menlo,monospace;font-size:10px">${esc(json)}</textarea><button class="btn ac" style="margin:10px 0" onclick="copyExport()">Копировать</button><button class="btn ghost" style="margin:6px 0" onclick="downloadExport()">Скачать</button>`;}else if(mode==="import"){body=`<div class="cap">Импорт</div><h1 class="big" style="font-size:20px;padding:0 0 12px">Восстановить</h1><textarea id="impTa" placeholder='{"workouts":[...]}' style="min-height:120px;margin:10px 0;font-family:ui-monospace,Menlo,monospace;font-size:10px"></textarea><button class="btn ac" style="margin:10px 0" onclick="doImport()">Импорт</button>`;}else{body=`<div class="cap">О приложении</div><h1 class="big" style="font-size:20px;padding:0 0 12px">WORKOUT <em>AI</em></h1><div class="helpblock"><b>Планируй · Тренируйся</b><div style="margin-top:6px">WORKOUT — фитнес-ассистент. Работает с ИИ: опиши цель, получи план.</div></div><div class="helpblock"><b>🤝 С ИИ</b><div style="margin-top:6px">Скопируй пример → отправь ИИ → вставь через <b>+</b> → <b>⚡</b>.</div></div><div class="helpblock"><b>📋 Пример</b><div class="codebox" style="margin-top:6px">Составь план на 4 недели, 3 раза (Пн/Ср/Пт).
 
 Цель: снижение веса.
